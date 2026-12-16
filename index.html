@@ -1256,7 +1256,7 @@ function editTask(taskId) {
   });
 }
 
-/* CREATE A CHALLENGE */
+/* CREATE OR UPDATE A CHALLENGE */
 
 document.getElementById("taskForm").addEventListener("submit", function(event) {
   event.preventDefault();
@@ -1272,23 +1272,48 @@ document.getElementById("taskForm").addEventListener("submit", function(event) {
 
   const tasks = getTasks();
 
-  const newTask = {
-    id: Date.now(),
-    title,
-    category,
-    description,
-    reward,
-    status: "Open"
-  };
+  if (editingTaskId !== null) {
+    const taskIndex = tasks.findIndex(
+      task => task.id === editingTaskId
+    );
 
-  tasks.unshift(newTask);
+    if (taskIndex !== -1) {
+      tasks[taskIndex] = {
+        ...tasks[taskIndex],
+        title,
+        category,
+        description,
+        reward
+      };
+    }
+  } else {
+    const newTask = {
+      id: Date.now(),
+      title,
+      category,
+      description,
+      reward,
+      status: "Open"
+    };
+
+    tasks.unshift(newTask);
+  }
+
   saveTasks(tasks);
   renderTasks();
 
+  const message = editingTaskId !== null
+    ? "Your challenge has been updated successfully."
+    : "Your challenge has been added to the prototype marketplace.";
+
+  editingTaskId = null;
+
   document.getElementById("taskForm").reset();
 
-  document.getElementById("formMessage").textContent =
-    "Your challenge has been added to the prototype marketplace.";
+  document.querySelector("#taskForm button[type='submit']").textContent =
+    "Publish challenge ↗";
+
+  document.getElementById("formMessage").textContent = message;
 
   setTimeout(() => {
     document.getElementById("formMessage").textContent = "";
