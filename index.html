@@ -1,1 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QMS TaskMarket</title>
 
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b0d12;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252936;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 75px 7% 55px;
+  text-align: center;
+}
+
+.badge {
+  color: #c4b5fd;
+  background: #211b38;
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 7vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #a78bfa;
+}
+
+.hero p {
+  color: #a4a8b5;
+  max-width: 600px;
+  margin: auto;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.primary {
+  background: #a78bfa;
+  color: #151020;
+  margin-top: 25px;
+}
+
+.secondary {
+  background: #242837;
+  color: white;
+  margin-top: 10px;
+}
+
+.container {
+  padding: 35px 7%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.stat, .task, .form-box {
+  background: #151923;
+  border: 1px solid #292e3b;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.stat h2 {
+  font-size: 27px;
+  color: #c4b5fd;
+}
+
+.stat p, .muted {
+  color: #9da3b2;
+  font-size: 13px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+}
+
+.section-heading p {
+  color: #9da3b2;
+  font-size: 14px;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.task h3 {
+  margin: 12px 0 8px;
+}
+
+.task p {
+  color: #a4a8b5;
+  font-size: 14px;
+}
+
+.category {
+  color: #c4b5fd;
+  font-size: 12px;
+  background: #25203a;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.reward {
+  color: #86efac;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.task button {
+  width: 100%;
+  margin-top: 15px;
+  background: #292e3b;
+  color: white;
+}
+
+.form-box {
+  max-width: 650px;
+  margin: 40px auto;
+  display: none;
+}
+
+.form-box h2 {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-size: 14px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  border: 1px solid #343a49;
+  background: #0d111a;
+  color: white;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-box button {
+  width: 100%;
+}
+
+.empty {
+  color: #9da3b2;
+  padding: 20px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #858b9a;
+  border-top: 1px solid #252936;
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .container {
+    padding: 25px 5%;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 13px 8px;
+  }
+
+  .stat h2 {
+    font-size: 21px;
+  }
+
+  .stat p {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">QMS <span>TaskMarket</span></div>
+  <nav>
+    <a href="#tasks">Explore</a>
+    <a href="#post" onclick="showForm(); return false;">Post Task</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="badge">BUILT AROUND USEFUL COMPUTATION</div>
+  <h1>Turn problems into <span>opportunities.</span></h1>
+  <p>
+    A marketplace for optimization challenges.
+    Post a problem, submit a solution and explore
+    opportunities to put useful computation to work.
+  </p>
+  <button class="primary" onclick="showForm()">Post a Task</button>
+</section>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat">
+      <h2 id="taskCount">0</h2>
+      <p>Available Tasks</p>
+    </div>
+
+    <div class="stat">
+      <h2 id="solutionCount">0</h2>
+      <p>Solutions Submitted</p>
+    </div>
+
+    <div class="stat">
+      <h2 id="completedCount">0</h2>
+      <p>Completed Tasks</p>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <div class="section-heading">
+      <h2>Explore Tasks</h2>
+      <p>Discover optimization problems waiting for solutions.</p>
+    </div>
+
+    <div class="tasks" id="taskList"></div>
+  </section>
+
+  <section class="form-box" id="post">
+    <h2>Post an Optimization Task</h2>
+
+    <form id="taskForm">
+
+      <label>Task Title</label>
+      <input id="title" required placeholder="e.g. Optimize delivery routes">
+
+      <label>Description</label>
+      <textarea id="description" required
+      placeholder="Explain the problem you want solved..."></textarea>
+
+      <label>Category</label>
+      <select id="category">
+        <option>Vehicle Routing</option>
+        <option>Portfolio Optimization</option>
+        <option>Scheduling</option>
+        <option>Other</option>
+      </select>
+
+      <label>Reward (QMS)</label>
+      <input id="reward" type="number" min="0" step="any"
+      required placeholder="e.g. 10">
+
+      <button class="primary" type="submit">Create Task</button>
+      <button class="secondary" type="button" onclick="hideForm()">
+        Cancel
+      </button>
+
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  QMS TaskMarket — An independent community prototype.
+  <br>
+  Test version. No real blockchain transactions or payments yet.
+</footer>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("qmsTasks")) || [
+  {
+    id: 1,
+    title: "Optimize Delivery Routes",
+    description: "Find efficient delivery routes that reduce travel distance and time.",
+    category: "Vehicle Routing",
+    reward: 25,
+    solutions: 0,
+    completed: false
+  },
+  {
+    id: 2,
+    title: "Portfolio Allocation",
+    description: "Explore an efficient way to distribute funds across different assets.",
+    category: "Portfolio Optimization",
+    reward: 15,
+    solutions: 0,
+    completed: false
+  },
+  {
+    id: 3,
+    title: "Workforce Scheduling",
+    description: "Find a better way to assign workers to shifts while meeting scheduling needs.",
+    category: "Scheduling",
+    reward: 20,
+    solutions: 0,
+    completed: false
+  }
+];
+
+let submissions = JSON.parse(localStorage.getItem("qmsSolutions")) || [];
+
+function saveData() {
+  localStorage.setItem("qmsTasks", JSON.stringify(tasks));
+  localStorage.setItem("qmsSolutions", JSON.stringify(submissions));
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+
+  list.innerHTML = "";
+
+  tasks.forEach(task => {
+    const card = document.createElement("div");
+    card.className = "task";
+
+    card.innerHTML = `
+      <span class="category">${task.category}</span>
+      <h3></h3>
+      <p></p>
+      <div class="reward">${task.reward} QMS reward</div>
+      <p class="muted">${task.solutions} solution(s) submitted</p>
+      <p class="muted">${task.completed ? "Completed" : "Open"}</p>
+      <button type="button">Submit Solution</button>
+    `;
+
+    card.querySelector("h3").textContent = task.title;
+    card.querySelectorAll("p")[0].textContent = task.description;
+
+    card.querySelector("button").addEventListener("click", () => {
+      submitSolution(task.id);
+    });
+
+    list.appendChild(card);
+  });
+
+  document.getElementById("taskCount").textContent =
+    tasks.filter(task => !task.completed).length;
+
+  document.getElementById("solutionCount").textContent =
+    submissions.length;
+
+  document.getElementById("completedCount").textContent =
+    tasks.filter(task => task.completed).length;
+}
+
+function showForm() {
+  document.getElementById("post").style.display = "block";
+  document.getElementById("post").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function hideForm() {
+  document.getElementById("post").style.display = "none";
+}
+
+document.getElementById("taskForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const newTask = {
+    id: Date.now(),
+    title: document.getElementById("title").value,
+    description: document.getElementById("description").value,
+    category: document.getElementById("category").value,
+    reward: Number(document.getElementById("reward").value),
+    solutions: 0,
+    completed: false
+  };
+
+  tasks.unshift(newTask);
+
+  saveData();
+  renderTasks();
+
+  this.reset();
+  hideForm();
+
+  alert("Your task has been created!");
+});
+
+function submitSolution(id) {
+  const task = tasks.find(item => item.id === id);
+
+  if (!task || task.completed) {
+    alert("This task is not currently accepting submissions.");
+    return;
+  }
+
+  const solution = prompt("Describe your proposed solution:");
+
+  if (!solution || !solution.trim()) {
+    return;
+  }
+
+  submissions.push({
+    taskId: id,
+    solution: solution.trim()
+  });
+
+  task.solutions++;
+
+  saveData();
+  renderTasks();
+
+  alert("Your solution has been recorded!");
+}
+
+renderTasks();
+
+</script>
+
+</body>
+    </html>
