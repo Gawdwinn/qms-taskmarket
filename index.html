@@ -1256,6 +1256,52 @@ function editTask(taskId) {
   });
 }
 
+  /* DELETE A CHALLENGE */
+
+function deleteTask(taskId) {
+  const confirmed = confirm(
+    "Are you sure you want to delete this challenge? This action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const tasks = getTasks();
+
+  const updatedTasks = tasks.filter(
+    task => task.id !== taskId
+  );
+
+  saveTasks(updatedTasks);
+
+  const solutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketSolutions") || "[]"
+  );
+
+  const updatedSolutions = solutions.filter(
+    solution => solution.taskId !== taskId
+  );
+
+  localStorage.setItem(
+    "qmsTaskMarketSolutions",
+    JSON.stringify(updatedSolutions)
+  );
+
+  const acceptedSolutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketAcceptedSolutions") || "[]"
+  );
+
+  const updatedAcceptedSolutions = acceptedSolutions.filter(
+    solution => solution.taskId !== taskId
+  );
+
+  localStorage.setItem(
+    "qmsTaskMarketAcceptedSolutions",
+    JSON.stringify(updatedAcceptedSolutions)
+  );
+
+  renderTasks();
+}
+
 /* CREATE OR UPDATE A CHALLENGE */
 
 document.getElementById("taskForm").addEventListener("submit", function(event) {
