@@ -1035,16 +1035,30 @@ function renderTasks() {
   const tasks = getTasks();
   const grid = document.getElementById("taskGrid");
 
+  const acceptedSolutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketAcceptedSolutions") || "[]"
+  );
+
   grid.innerHTML = "";
 
   tasks.forEach(task => {
     const card = document.createElement("article");
     card.className = "task-card";
 
+    const hasAcceptedSolution = acceptedSolutions.some(
+      item => item.taskId === task.id
+    );
+
+    const statusHTML = hasAcceptedSolution
+      ? `<span class="accepted-badge">✓ Solution Accepted</span>`
+      : `<span style="color: var(--muted); font-size: 12px;">Open</span>`;
+
     card.innerHTML = `
       <span class="task-category">${escapeHTML(task.category)}</span>
       <h3>${escapeHTML(task.title)}</h3>
       <p>${escapeHTML(task.description)}</p>
+
+      ${statusHTML}
 
       <div class="task-bottom">
         <span class="reward">${escapeHTML(task.reward)}</span>
