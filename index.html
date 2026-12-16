@@ -3,534 +3,628 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>QMS TaskMarket | Optimization Marketplace</title>
 
 <style>
 :root {
-  --bg: #090b12;
-  --surface: #111522;
-  --surface2: #171c2b;
-  --border: #252c3e;
-  --purple: #a78bfa;
-  --purple2: #8b5cf6;
-  --text: #f4f3fa;
-  --muted: #9299ad;
-  --green: #6ee7b7;
+  --bg:#090b12;
+  --panel:#111522;
+  --panel2:#171d2c;
+  --border:#283044;
+  --purple:#a78bfa;
+  --purple2:#8b5cf6;
+  --text:#f5f3ff;
+  --muted:#929bb0;
+  --green:#6ee7b7;
+  --yellow:#fbbf24;
+  --red:#fb7185;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Arial, sans-serif;
-  line-height: 1.6;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
 }
 
-button, input, textarea, select {
-  font: inherit;
+button,input,textarea,select {
+  font:inherit;
 }
 
 button {
-  cursor: pointer;
+  cursor:pointer;
 }
 
 header {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9,11,18,.95);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  height:75px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#090b12;
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -.8px;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
 .logo span {
-  color: var(--purple);
+  color:var(--purple);
 }
 
 nav {
-  display: flex;
-  gap: 28px;
-  align-items: center;
+  display:flex;
+  gap:22px;
 }
 
 nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:13px;
 }
 
 nav a:hover {
-  color: white;
-}
-
-.wallet-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: white;
-  padding: 10px 16px;
-  border-radius: 8px;
+  color:white;
 }
 
 .hero {
-  padding: 95px 20px 80px;
-  text-align: center;
-  max-width: 900px;
-  margin: auto;
+  padding:75px 20px 65px;
+  text-align:center;
+  max-width:900px;
+  margin:auto;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border: 1px solid #42336a;
-  border-radius: 30px;
-  background: #19142b;
-  color: #c4b5fd;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.badge-dot {
-  height: 7px;
-  width: 7px;
-  border-radius: 50%;
-  background: var(--green);
+  display:inline-block;
+  padding:7px 14px;
+  border:1px solid #46356f;
+  background:#1c1730;
+  border-radius:30px;
+  color:#c4b5fd;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:bold;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 66px);
-  line-height: 1.12;
-  letter-spacing: -2.5px;
-  margin: 27px 0 20px;
+  font-size:clamp(38px,7vw,64px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  margin:25px 0 18px;
 }
 
 .hero h1 span {
-  color: var(--purple);
+  color:var(--purple);
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 590px;
-  margin: auto;
+  color:var(--muted);
+  max-width:590px;
+  margin:auto;
+  font-size:15px;
 }
 
-.primary-btn {
-  background: var(--purple);
-  color: #100d19;
-  border: none;
-  border-radius: 8px;
-  padding: 13px 21px;
-  font-weight: 750;
-  transition: .2s;
+.primary {
+  background:var(--purple);
+  color:#100d19;
+  border:0;
+  padding:12px 19px;
+  border-radius:8px;
+  font-weight:750;
+  transition:.2s;
 }
 
-.primary-btn:hover {
-  background: #c4b5fd;
-  transform: translateY(-2px);
+.primary:hover {
+  background:#c4b5fd;
+  transform:translateY(-2px);
 }
 
-.hero .primary-btn {
-  margin-top: 30px;
+.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:11px 17px;
+  border-radius:8px;
+}
+
+.hero .primary {
+  margin-top:28px;
 }
 
 .container {
-  max-width: 1150px;
-  margin: auto;
-  padding: 20px 6% 75px;
-}
-
-.section-label {
-  color: var(--purple);
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-  margin-bottom: 8px;
+  max-width:1150px;
+  margin:auto;
+  padding:20px 6% 70px;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-bottom: 65px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:55px;
 }
 
 .stat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 23px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:19px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:11px;
 }
 
 .stat-number {
-  font-size: 31px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size:29px;
+  font-weight:800;
+  margin-top:5px;
 }
 
-.stat p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.stat small {
-  color: var(--purple);
-  font-size: 11px;
+.section-label {
+  color:var(--purple);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 15px;
-  margin-bottom: 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:22px;
 }
 
 .section-heading h2 {
-  font-size: 25px;
-  letter-spacing: -.7px;
+  font-size:25px;
+  letter-spacing:-.7px;
 }
 
 .section-heading p {
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
-.task-count {
-  color: var(--purple);
-  font-size: 12px;
+.tabs {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
 
-.tasks {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.tab {
+  background:var(--panel);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px 15px;
+  font-size:12px;
 }
 
-.task {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  transition: .2s;
+.tab.active {
+  background:#251d3d;
+  color:#d8ccff;
+  border-color:var(--purple);
 }
 
-.task:hover {
-  border-color: #62508e;
-  transform: translateY(-3px);
+.filters {
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
 }
 
-.task-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 17px;
+.filters input,
+.filters select {
+  max-width:260px;
 }
 
-.category {
-  color: #c4b5fd;
-  background: #211a36;
-  padding: 5px 9px;
-  border-radius: 5px;
-  font-size: 10px;
+input,textarea,select {
+  width:100%;
+  background:#0b0e17;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:white;
+  padding:12px;
+  outline:none;
 }
 
-.status {
-  font-size: 10px;
-  color: var(--green);
-}
-
-.status.closed {
-  color: #fbbf24;
-}
-
-.task h3 {
-  font-size: 17px;
-  margin-bottom: 9px;
-}
-
-.task-description {
-  color: var(--muted);
-  font-size: 13px;
-  min-height: 65px;
-}
-
-.task-bottom {
-  border-top: 1px solid var(--border);
-  margin-top: 19px;
-  padding-top: 15px;
-}
-
-.reward {
-  color: var(--green);
-  font-weight: 750;
-  font-size: 15px;
-}
-
-.task-meta {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.task button {
-  width: 100%;
-  margin-top: 17px;
-  padding: 11px;
-  background: var(--surface2);
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.task button:hover {
-  background: #28213e;
-  border-color: var(--purple);
-}
-
-.task button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.empty {
-  color: var(--muted);
-  padding: 30px 0;
-  grid-column: 1/-1;
-  text-align: center;
-}
-
-.form-box {
-  display: none;
-  max-width: 620px;
-  margin: 50px auto 0;
-  padding: 28px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.form-box h2 {
-  font-size: 23px;
-}
-
-.form-box > p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  font-size: 12px;
-  color: #d7d6e2;
-  font-weight: 650;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: #0b0e17;
-  color: white;
-  outline: none;
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--purple);
+input:focus,textarea:focus,select:focus {
+  border-color:var(--purple);
 }
 
 textarea {
-  min-height: 110px;
-  resize: vertical;
+  min-height:105px;
+  resize:vertical;
+}
+
+.tasks {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.task {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:20px;
+  transition:.2s;
+}
+
+.task:hover {
+  border-color:#65528f;
+  transform:translateY(-3px);
+}
+
+.task-top {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.category {
+  color:#c4b5fd;
+  background:#241d39;
+  padding:5px 9px;
+  border-radius:5px;
+  font-size:10px;
+}
+
+.status {
+  color:var(--green);
+  font-size:10px;
+}
+
+.status.review {
+  color:var(--yellow);
+}
+
+.status.completed {
+  color:var(--muted);
+}
+
+.task h3 {
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.task-description {
+  color:var(--muted);
+  font-size:12px;
+  min-height:58px;
+}
+
+.task-info {
+  border-top:1px solid var(--border);
+  margin-top:16px;
+  padding-top:14px;
+}
+
+.reward {
+  color:var(--green);
+  font-weight:750;
+  font-size:15px;
+}
+
+.meta {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.task-actions {
+  display:flex;
+  gap:8px;
+  margin-top:16px;
+}
+
+.task-actions button {
+  flex:1;
+  font-size:11px;
+}
+
+.form-box,.detail-box {
+  display:none;
+  max-width:720px;
+  margin:35px auto;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.form-box h2,.detail-box h2 {
+  font-size:23px;
+  margin-bottom:5px;
+}
+
+.form-intro {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  margin:14px 0 7px;
+  font-weight:650;
+}
+
+.field-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
 }
 
 .form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
+  display:flex;
+  gap:10px;
+  margin-top:22px;
 }
 
 .form-actions button {
-  flex: 1;
+  flex:1;
 }
 
-.secondary-btn {
-  background: var(--surface2);
-  color: white;
-  border: 1px solid var(--border);
-  padding: 12px;
-  border-radius: 8px;
+.routing-fields {
+  margin-top:18px;
+  padding:17px;
+  background:#0d111c;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.routing-fields h3 {
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.routing-fields p {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:12px;
+}
+
+.detail-section {
+  margin-top:22px;
+  padding-top:17px;
+  border-top:1px solid var(--border);
+}
+
+.detail-section h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.detail-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.detail-item {
+  background:#0d111c;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:8px;
+}
+
+.detail-item small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.detail-item strong {
+  font-size:13px;
+}
+
+.submission {
+  padding:16px;
+  border:1px solid var(--border);
+  background:#0d111c;
+  border-radius:9px;
+  margin-top:12px;
+}
+
+.submission h4 {
+  font-size:14px;
+}
+
+.submission p {
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0;
+  white-space:pre-wrap;
+}
+
+.submission .metric {
+  color:var(--green);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px dashed var(--border);
+  border-radius:10px;
+}
+
+.notice {
+  background:#19152a;
+  border:1px solid #41315f;
+  color:#c4b5fd;
+  padding:13px;
+  border-radius:8px;
+  font-size:11px;
+  margin-top:16px;
 }
 
 footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 35px 15px;
-  color: var(--muted);
-  font-size: 12px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:11px;
 }
 
-.footer-brand {
-  color: var(--purple);
-  font-weight: bold;
-  margin-bottom: 5px;
+footer strong {
+  color:var(--purple);
 }
 
-/* Custom modal */
+/* Modal */
 
 .overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.78);
-  backdrop-filter: blur(7px);
-  z-index: 50;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
 
 .overlay.active {
-  display: flex;
+  display:flex;
 }
 
 .modal {
-  background: #151a28;
-  border: 1px solid #34304b;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 430px;
-  padding: 30px;
-  animation: appear .2s ease;
-  box-shadow: 0 20px 80px rgba(0,0,0,.5);
+  width:100%;
+  max-width:430px;
+  padding:27px;
+  background:#151a28;
+  border:1px solid #3a3152;
+  border-radius:14px;
+  animation:appear .2s ease;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .modal-icon {
-  height: 48px;
-  width: 48px;
-  display: grid;
-  place-items: center;
-  background: #20372f;
-  color: var(--green);
-  border-radius: 12px;
-  font-size: 23px;
-  margin-bottom: 20px;
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:#20372f;
+  color:var(--green);
+  border-radius:10px;
+  font-size:22px;
+  margin-bottom:17px;
 }
 
 .modal h3 {
-  font-size: 21px;
-  margin-bottom: 8px;
+  font-size:21px;
+  margin-bottom:7px;
 }
 
 .modal p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:20px;
 }
 
-.modal .primary-btn {
-  width: 100%;
+.modal button {
+  width:100%;
+  margin-top:9px;
 }
 
-.modal .secondary-btn {
-  width: 100%;
-  margin-top: 10px;
-}
-
-.modal input, .modal textarea {
-  margin-bottom: 12px;
-}
-
-@media(max-width: 750px) {
-  header {
-    padding: 0 5%;
-  }
-
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .logo {
-    font-size: 17px;
-  }
-
-  .wallet-btn {
-    display: none;
-  }
-
-  .hero {
-    padding: 75px 20px 65px;
-  }
-
-  .hero h1 {
-    letter-spacing: -1.5px;
-  }
-
-  .container {
-    padding: 20px 5% 60px;
-  }
-
+@media(max-width:800px) {
   .tasks {
-    grid-template-columns: 1fr;
+    grid-template-columns:repeat(2,1fr);
   }
 
   .stats {
-    gap: 9px;
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  header {
+    padding:0 5%;
+  }
+
+  .logo {
+    font-size:17px;
+  }
+
+  nav {
+    gap:12px;
+  }
+
+  nav a {
+    font-size:11px;
+  }
+
+  .hero {
+    padding:65px 20px 55px;
+  }
+
+  .hero h1 {
+    letter-spacing:-1.5px;
+  }
+
+  .container {
+    padding:15px 5% 55px;
+  }
+
+  .tasks {
+    grid-template-columns:1fr;
+  }
+
+  .stats {
+    gap:9px;
   }
 
   .stat {
-    padding: 15px 10px;
+    padding:13px;
   }
 
   .stat-number {
-    font-size: 23px;
+    font-size:24px;
   }
 
-  .stat p {
-    font-size: 10px;
+  .filters {
+    flex-direction:column;
+  }
+
+  .filters input,.filters select {
+    max-width:none;
+  }
+
+  .field-grid {
+    grid-template-columns:1fr;
+    gap:0;
   }
 
   .section-heading {
-    align-items: start;
-    flex-direction: column;
+    align-items:start;
+    flex-direction:column;
   }
 }
 </style>
@@ -542,219 +636,363 @@ footer {
   <div class="logo">QMS <span>TaskMarket</span></div>
 
   <nav>
-    <a href="#tasks">Explore</a>
-    <a href="#post" onclick="showForm();return false;">Post Task</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#create" onclick="showCreate();return false;">Create Task</a>
   </nav>
-
-  <button class="wallet-btn" type="button">
-    Wallet connection coming soon
-  </button>
 </header>
 
 <section class="hero">
-  <div class="badge">
-    <span class="badge-dot"></span>
-    USEFUL COMPUTATION MARKETPLACE
-  </div>
+  <div class="badge">OPTIMIZATION SOLUTIONS MARKETPLACE</div>
 
-  <h1>Where problems meet <span>solutions.</span></h1>
+  <h1>Better solutions start with <span>better challenges.</span></h1>
 
   <p>
-    Discover optimization challenges, submit solutions
-    and explore opportunities powered by useful computation.
+    A marketplace connecting people with optimization problems
+    to solvers who can find better ways to solve them.
   </p>
 
-  <button class="primary-btn" onclick="showForm()">
-    Create a Task →
+  <button class="primary" onclick="showCreate()">
+    Publish a Challenge →
   </button>
 </section>
 
 <main class="container">
 
-  <section class="stats">
-    <div class="stat">
-      <div class="section-label">MARKETPLACE</div>
-      <div class="stat-number" id="taskCount">0</div>
-      <p>Available Tasks</p>
-    </div>
+<section class="stats" id="dashboard">
 
-    <div class="stat">
-      <div class="section-label">ACTIVITY</div>
-      <div class="stat-number" id="solutionCount">0</div>
-      <p>Solutions Submitted</p>
-    </div>
+  <div class="stat">
+    <div class="stat-label">OPEN CHALLENGES</div>
+    <div class="stat-number" id="openCount">0</div>
+  </div>
 
-    <div class="stat">
-      <div class="section-label">COMPLETION</div>
-      <div class="stat-number" id="completedCount">0</div>
-      <p>Completed Tasks</p>
-    </div>
-  </section>
+  <div class="stat">
+    <div class="stat-label">TOTAL SUBMISSIONS</div>
+    <div class="stat-number" id="submissionCount">0</div>
+  </div>
 
-  <section id="tasks">
-    <div class="section-heading">
-      <div>
-        <div class="section-label">EXPLORE THE MARKETPLACE</div>
-        <h2>Available Challenges</h2>
-        <p>Find a problem worth solving.</p>
+  <div class="stat">
+    <div class="stat-label">ACCEPTED SOLUTIONS</div>
+    <div class="stat-number" id="acceptedCount">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">COMPLETED CHALLENGES</div>
+    <div class="stat-number" id="completedCount">0</div>
+  </div>
+
+</section>
+
+<section id="marketplace">
+
+  <div class="section-heading">
+    <div>
+      <div class="section-label">TASKMARKET</div>
+      <h2>Explore Challenges</h2>
+      <p>Discover opportunities to put useful computation to work.</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setView('all',this)">All Challenges</button>
+    <button class="tab" onclick="setView('client',this)">Client Dashboard</button>
+    <button class="tab" onclick="setView('solver',this)">Solver Dashboard</button>
+  </div>
+
+  <div class="filters">
+    <input id="search" placeholder="Search challenges..." oninput="render()">
+
+    <select id="filter" onchange="render()">
+      <option value="all">All Categories</option>
+      <option value="Vehicle Routing">Vehicle Routing</option>
+      <option value="Portfolio Optimization">Portfolio Optimization</option>
+      <option value="Scheduling">Scheduling</option>
+      <option value="Resource Allocation">Resource Allocation</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div class="tasks" id="taskList"></div>
+
+</section>
+
+<!-- CREATE TASK -->
+
+<section class="form-box" id="create">
+
+  <div class="section-label">CLIENT WORKSPACE</div>
+  <h2>Publish a Challenge</h2>
+
+  <p class="form-intro">
+    Define your optimization problem and the reward available to solvers.
+  </p>
+
+  <form id="taskForm">
+
+    <label>Challenge Title</label>
+    <input id="title" required placeholder="e.g. Optimize delivery routes">
+
+    <label>Description</label>
+    <textarea id="description" required placeholder="Explain the problem you want solved..."></textarea>
+
+    <label>Optimization Category</label>
+    <select id="category" onchange="toggleRouting()">
+      <option>Vehicle Routing</option>
+      <option>Portfolio Optimization</option>
+      <option>Scheduling</option>
+      <option>Resource Allocation</option>
+      <option>Other</option>
+    </select>
+
+    <div class="routing-fields" id="routingFields">
+
+      <h3>Vehicle Routing Requirements</h3>
+      <p>Provide the basic information needed to understand the challenge.</p>
+
+      <div class="field-grid">
+        <div>
+          <label>Number of delivery locations</label>
+          <input id="stops" type="number" min="1" placeholder="e.g. 20">
+        </div>
+
+        <div>
+          <label>Available vehicles</label>
+          <input id="vehicles" type="number" min="1" placeholder="e.g. 4">
+        </div>
       </div>
 
-      <div class="task-count" id="taskLabel"></div>
-    </div>
+      <label>Starting location</label>
+      <input id="startLocation" placeholder="e.g. Lagos warehouse">
 
-    <div class="tasks" id="taskList"></div>
-  </section>
-
-  <section class="form-box" id="post">
-
-    <div class="section-label">NEW MARKETPLACE LISTING</div>
-    <h2>Create a Task</h2>
-    <p>Describe your optimization challenge and its proposed reward.</p>
-
-    <form id="taskForm">
-
-      <label>Task Title</label>
-      <input id="title" required
-      placeholder="e.g. Optimize delivery routes">
-
-      <label>Problem Description</label>
-      <textarea id="description" required
-      placeholder="Explain the optimization problem..."></textarea>
-
-      <label>Category</label>
-      <select id="category">
-        <option>Vehicle Routing</option>
-        <option>Portfolio Optimization</option>
-        <option>Scheduling</option>
-        <option>Other</option>
+      <label>Optimization objective</label>
+      <select id="objective">
+        <option>Minimize total distance</option>
+        <option>Minimize delivery time</option>
+        <option>Minimize operating cost</option>
+        <option>Balance distance and time</option>
       </select>
 
-      <label>Proposed Reward (QMS)</label>
-      <input id="reward" type="number" min="0.01"
-      step="any" required placeholder="e.g. 10">
+      <label>Additional constraints</label>
+      <textarea id="constraints" placeholder="e.g. Each vehicle has a maximum carrying capacity..."></textarea>
 
-      <div class="form-actions">
-        <button class="primary-btn" type="submit">
-          Publish Task
-        </button>
+    </div>
 
-        <button class="secondary-btn" type="button"
-        onclick="hideForm()">
-          Cancel
-        </button>
-      </div>
+    <label>Proposed Reward (QMS)</label>
+    <input id="reward" type="number" min="0.01" step="any" required placeholder="e.g. 25">
 
-    </form>
-  </section>
+    <div class="notice">
+      This is a proposed reward only. No QMS tokens are deposited or transferred in this prototype.
+    </div>
+
+    <div class="form-actions">
+      <button class="primary" type="submit">Publish Challenge</button>
+      <button class="secondary" type="button" onclick="hideCreate()">Cancel</button>
+    </div>
+
+  </form>
+</section>
+
+<!-- TASK DETAILS -->
+
+<section class="detail-box" id="details"></section>
 
 </main>
 
 <footer>
-  <div class="footer-brand">QMS TaskMarket</div>
+  <strong>QMS TaskMarket</strong>
   <p>An independent community-built prototype.</p>
-  <p>Exploring applications around useful computation.</p>
+  <p>Exploring applications around useful computation and optimization.</p>
 </footer>
 
-<!-- Success modal -->
+<!-- SUCCESS MODAL -->
 
 <div class="overlay" id="successOverlay">
   <div class="modal">
     <div class="modal-icon">✓</div>
-    <h3 id="successTitle">Task Created</h3>
-    <p id="successMessage">
-      Your task has been successfully recorded.
-    </p>
-    <button class="primary-btn" onclick="closeSuccess()">
-      Continue
-    </button>
+    <h3 id="successTitle">Success</h3>
+    <p id="successMessage"></p>
+    <button class="primary" onclick="closeSuccess()">Continue</button>
   </div>
 </div>
 
-<!-- Solution submission modal -->
+<!-- SOLUTION MODAL -->
 
 <div class="overlay" id="solutionOverlay">
   <div class="modal">
-    <div class="section-label">SUBMIT YOUR WORK</div>
-    <h3>Propose a Solution</h3>
-    <p>Describe how you would approach this optimization challenge.</p>
+    <div class="section-label">SOLVER WORKSPACE</div>
+    <h3>Submit a Solution</h3>
+    <p>Describe your proposed approach and provide any relevant results.</p>
 
     <form id="solutionForm">
-      <textarea id="solutionText" required
-      placeholder="Describe your proposed solution..."></textarea>
 
-      <button class="primary-btn" type="submit">
-        Submit Solution
-      </button>
+      <label>Solution Description</label>
+      <textarea id="solutionText" required placeholder="Explain your proposed solution..."></textarea>
 
-      <button class="secondary-btn" type="button"
-      onclick="closeSolution()">
-        Cancel
-      </button>
+      <label>Reported Total Distance (optional)</label>
+      <input id="solutionDistance" type="number" min="0" step="any" placeholder="e.g. 35">
+
+      <label>Reported Estimated Time (minutes, optional)</label>
+      <input id="solutionTime" type="number" min="0" step="any" placeholder="e.g. 58">
+
+      <div class="notice">
+        Results are solver-reported and have not been independently verified.
+      </div>
+
+      <button class="primary" type="submit">Submit Solution</button>
+      <button class="secondary" type="button" onclick="closeSolution()">Cancel</button>
+
     </form>
   </div>
 </div>
 
 <script>
 
-let tasks = JSON.parse(localStorage.getItem("qmsTasks")) || [
-  {
-    id: 1,
-    title: "Optimize Delivery Routes",
-    description: "Find efficient delivery routes that reduce travel distance and time.",
-    category: "Vehicle Routing",
-    reward: 25,
-    solutions: 0,
-    completed: false
-  },
-  {
-    id: 2,
-    title: "Portfolio Allocation",
-    description: "Explore an efficient way to distribute funds across different assets.",
-    category: "Portfolio Optimization",
-    reward: 15,
-    solutions: 0,
-    completed: false
-  },
-  {
-    id: 3,
-    title: "Workforce Scheduling",
-    description: "Find a better way to assign workers to shifts while meeting scheduling needs.",
-    category: "Scheduling",
-    reward: 20,
-    solutions: 0,
-    completed: false
+/* STORAGE */
+
+function readStorage(key,fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : fallback;
+  } catch(e) {
+    return fallback;
   }
-];
-
-let submissions = JSON.parse(localStorage.getItem("qmsSolutions")) || [];
-let selectedTask = null;
-
-function saveData() {
-  localStorage.setItem("qmsTasks", JSON.stringify(tasks));
-  localStorage.setItem("qmsSolutions", JSON.stringify(submissions));
 }
 
-function renderTasks() {
+let tasks = readStorage("qmsTasks",[]);
+let submissions = readStorage("qmsSolutions",[]);
+
+let currentView = "all";
+let selectedTask = null;
+let selectedDetail = null;
+
+/* INITIAL TASKS */
+
+if(tasks.length === 0) {
+  tasks = [
+    {
+      id:1,
+      title:"Optimize Delivery Routes",
+      description:"Find efficient delivery routes that reduce travel distance and time.",
+      category:"Vehicle Routing",
+      reward:25,
+      solutions:0,
+      completed:false,
+      status:"Open",
+      requirements:{}
+    },
+    {
+      id:2,
+      title:"Portfolio Allocation",
+      description:"Explore an efficient way to distribute funds across different assets.",
+      category:"Portfolio Optimization",
+      reward:15,
+      solutions:0,
+      completed:false,
+      status:"Open",
+      requirements:{}
+    },
+    {
+      id:3,
+      title:"Workforce Scheduling",
+      description:"Find a better way to assign workers to shifts while meeting scheduling needs.",
+      category:"Scheduling",
+      reward:20,
+      solutions:0,
+      completed:false,
+      status:"Open",
+      requirements:{}
+    }
+  ];
+}
+
+tasks = tasks.map(t => ({
+  ...t,
+  status:t.completed ? "Completed" : (t.status || "Open"),
+  requirements:t.requirements || {}
+}));
+
+/* NORMALIZE OLD SUBMISSIONS */
+
+submissions = submissions.map((s,i) => ({
+  ...s,
+  id:s.id || ("legacy-" + i),
+  solution:s.solution || s.solutionText || "",
+  distance:s.distance ?? "",
+  time:s.time ?? "",
+  accepted:!!s.accepted
+}));
+
+function save() {
+  localStorage.setItem("qmsTasks",JSON.stringify(tasks));
+  localStorage.setItem("qmsSolutions",JSON.stringify(submissions));
+}
+
+/* VIEW SWITCHING */
+
+function setView(view,button) {
+  currentView = view;
+
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  button.classList.add("active");
+
+  render();
+}
+
+/* DASHBOARD */
+
+function updateStats() {
+  document.getElementById("openCount").textContent =
+    tasks.filter(t => t.status !== "Completed").length;
+
+  document.getElementById("submissionCount").textContent =
+    submissions.length;
+
+  document.getElementById("acceptedCount").textContent =
+    submissions.filter(s => s.accepted).length;
+
+  document.getElementById("completedCount").textContent =
+    tasks.filter(t => t.status === "Completed").length;
+}
+
+/* MARKETPLACE */
+
+function render() {
+
+  updateStats();
+
   const list = document.getElementById("taskList");
+  const query = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("filter").value;
 
   list.innerHTML = "";
 
-  const available = tasks.filter(t => !t.completed);
+  let visible = tasks.filter(t => {
 
-  document.getElementById("taskCount").textContent = available.length;
-  document.getElementById("solutionCount").textContent = submissions.length;
-  document.getElementById("completedCount").textContent =
-    tasks.filter(t => t.completed).length;
+    const matchesSearch =
+      t.title.toLowerCase().includes(query) ||
+      t.description.toLowerCase().includes(query);
 
-  document.getElementById("taskLabel").textContent =
-    tasks.length + " total listings";
+    const matchesCategory =
+      category === "all" || t.category === category;
 
-  if (tasks.length === 0) {
-    list.innerHTML = '<div class="empty">No tasks available yet.</div>';
+    const isClient = t.createdBy === "local";
+
+    const hasSubmission = submissions.some(s => s.taskId === t.id);
+
+    if(currentView === "client" && !isClient) return false;
+    if(currentView === "solver" && (!hasSubmission || t.status === "Completed")) return false;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if(visible.length === 0) {
+    list.innerHTML = '<div class="empty">No challenges found in this view.</div>';
     return;
   }
 
-  tasks.forEach(task => {
+  visible.forEach(task => {
+
+    const count = submissions.filter(s => s.taskId === task.id).length;
 
     const card = document.createElement("article");
     card.className = "task";
@@ -762,140 +1000,42 @@ function renderTasks() {
     const top = document.createElement("div");
     top.className = "task-top";
 
-    const category = document.createElement("span");
-    category.className = "category";
-    category.textContent = task.category;
+    const cat = document.createElement("span");
+    cat.className = "category";
+    cat.textContent = task.category;
 
     const status = document.createElement("span");
-    status.className = task.completed ? "status closed" : "status";
-    status.textContent = task.completed ? "● Completed" : "● Open";
+    status.className = "status " +
+      (task.status === "Under Review" ? "review " : "") +
+      (task.status === "Completed" ? "completed" : "");
 
-    top.append(category, status);
+    status.textContent = "● " + task.status;
+
+    top.append(cat,status);
 
     const title = document.createElement("h3");
     title.textContent = task.title;
 
-    const description = document.createElement("p");
-    description.className = "task-description";
-    description.textContent = task.description;
+    const desc = document.createElement("p");
+    desc.className = "task-description";
+    desc.textContent = task.description;
 
-    const bottom = document.createElement("div");
-    bottom.className = "task-bottom";
+    const info = document.createElement("div");
+    info.className = "task-info";
 
     const reward = document.createElement("div");
     reward.className = "reward";
     reward.textContent = Number(task.reward).toLocaleString() + " QMS";
 
     const meta = document.createElement("div");
-    meta.className = "task-meta";
-    meta.textContent = task.solutions + " solution(s) submitted";
+    meta.className = "meta";
+    meta.textContent = count + " solution(s) submitted";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = task.completed ? "Task Completed" : "Submit Solution";
-    button.disabled = task.completed;
+    info.append(reward,meta);
 
-    button.addEventListener("click", () => {
-      openSolution(task.id);
-    });
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
 
-    bottom.append(reward, meta);
-    card.append(top, title, description, bottom, button);
-    list.appendChild(card);
-  });
-}
-
-function showForm() {
-  const form = document.getElementById("post");
-  form.style.display = "block";
-  form.scrollIntoView({behavior: "smooth"});
-}
-
-function hideForm() {
-  document.getElementById("post").style.display = "none";
-}
-
-function showSuccess(title, message) {
-  document.getElementById("successTitle").textContent = title;
-  document.getElementById("successMessage").textContent = message;
-  document.getElementById("successOverlay").classList.add("active");
-}
-
-function closeSuccess() {
-  document.getElementById("successOverlay").classList.remove("active");
-}
-
-document.getElementById("taskForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const newTask = {
-    id: Date.now(),
-    title: document.getElementById("title").value.trim(),
-    description: document.getElementById("description").value.trim(),
-    category: document.getElementById("category").value,
-    reward: Number(document.getElementById("reward").value),
-    solutions: 0,
-    completed: false
-  };
-
-  tasks.unshift(newTask);
-
-  saveData();
-  renderTasks();
-
-  this.reset();
-  hideForm();
-
-  showSuccess(
-    "Task Published",
-    "Your optimization challenge has been successfully added to the marketplace."
-  );
-});
-
-function openSolution(id) {
-  selectedTask = id;
-  document.getElementById("solutionText").value = "";
-  document.getElementById("solutionOverlay").classList.add("active");
-}
-
-function closeSolution() {
-  document.getElementById("solutionOverlay").classList.remove("active");
-  selectedTask = null;
-}
-
-document.getElementById("solutionForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const solution = document.getElementById("solutionText").value.trim();
-
-  if (!solution || selectedTask === null) return;
-
-  const task = tasks.find(t => t.id === selectedTask);
-
-  if (!task || task.completed) return;
-
-  submissions.push({
-    taskId: selectedTask,
-    solution: solution,
-    date: new Date().toISOString()
-  });
-
-  task.solutions++;
-
-  saveData();
-  renderTasks();
-
-  closeSolution();
-
-  showSuccess(
-    "Solution Submitted",
-    "Your proposed solution has been recorded successfully."
-  );
-});
-
-renderTasks();
-
-</script>
-
-</body>
-</html>
+    const view = document.createElement("button");
+    view.className = "secondary";
+    view.textContent = "View De
