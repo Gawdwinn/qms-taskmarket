@@ -934,14 +934,50 @@ function renderTasks() {
 
       <div class="task-bottom">
         <span class="reward">${escapeHTML(task.reward)}</span>
+
         <button onclick="submitSolution(${Number(task.id)})">
           Submit solution ↗
+        </button>
+
+        <button onclick="viewSolutions(${Number(task.id)})">
+          View solutions
         </button>
       </div>
     `;
 
     grid.appendChild(card);
   });
+}
+
+  /* VIEW SUBMITTED SOLUTIONS */
+
+function viewSolutions(taskId) {
+  const tasks = getTasks();
+  const task = tasks.find(item => item.id === taskId);
+
+  if (!task) return;
+
+  const solutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketSolutions") || "[]"
+  );
+
+  const taskSolutions = solutions.filter(
+    item => item.taskId === taskId
+  );
+
+  if (taskSolutions.length === 0) {
+    alert("No solutions have been submitted for this challenge yet.");
+    return;
+  }
+
+  let message = "Solutions for: " + task.title + "\n\n";
+
+  taskSolutions.forEach((item, index) => {
+    message +=
+      (index + 1) + ". " + item.solution + "\n\n";
+  });
+
+  alert(message);
 }
 
 /* BASIC HTML SAFETY */
