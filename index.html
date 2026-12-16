@@ -1075,6 +1075,10 @@ function viewSolutions(taskId) {
     localStorage.getItem("qmsTaskMarketSolutions") || "[]"
   );
 
+  const acceptedSolutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketAcceptedSolutions") || "[]"
+  );
+
   const taskSolutions = solutions.filter(
     item => item.taskId === taskId
   );
@@ -1095,7 +1099,6 @@ function viewSolutions(taskId) {
   } else {
     taskSolutions.forEach((item, index) => {
       const solutionCard = document.createElement("div");
-
       solutionCard.className = "solution-item";
 
       const solutionText = document.createElement("p");
@@ -1108,11 +1111,59 @@ function viewSolutions(taskId) {
       solutionCard.appendChild(solutionText);
       solutionCard.appendChild(date);
 
+      const isAccepted = acceptedSolutions.some(
+        accepted =>
+          accepted.taskId === taskId &&
+          accepted.submittedAt === item.submittedAt
+      );
+
+      if (isAccepted) {
+        const badge = document.createElement("div");
+        badge.className = "accepted-badge";
+        badge.textContent = "✓ Accepted";
+
+        solutionCard.appendChild(badge);
+      } else {
+        const button = document.createElement("button");
+        button.className = "accept-solution";
+        button.textContent = "Accept solution";
+
+        button.addEventListener("click", () => {
+          acceptSolution(taskId, item.submittedAt);
+        });
+
+        solutionCard.appendChild(button);
+      }
+
       solutionsList.appendChild(solutionCard);
     });
   }
 
   document.getElementById("solutionsPanel").style.display = "flex";
+}
+
+/* ACCEPT A SOLUTION */
+
+function acceptSolution(taskId, submittedAt) {
+  const acceptedSolutions = JSON.parse(
+    localStorage.getItem("qmsTaskMarketAcceptedSolutions") || "[]"
+  );
+
+  const updatedSolutions = acceptedSolutions.filter(
+    item => item.taskId !== taskId
+  );
+
+  updatedSolutions.push({
+    taskId,
+    submittedAt
+  });
+
+  localStorage.setItem(
+    "qmsTaskMarketAcceptedSolutions",
+    JSON.stringify(updatedSolutions)
+  );
+
+  viewSolutions(taskId);
 }
 
 /* CLOSE SOLUTIONS PANEL */
