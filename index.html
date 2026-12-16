@@ -1230,6 +1230,32 @@ function goToMarketplace() {
 
 let editingTaskId = null;
 
+  /* EDIT A CHALLENGE */
+
+function editTask(taskId) {
+  const tasks = getTasks();
+  const task = tasks.find(item => item.id === taskId);
+
+  if (!task) return;
+
+  editingTaskId = taskId;
+
+  document.getElementById("taskTitle").value = task.title;
+  document.getElementById("taskCategory").value = task.category;
+  document.getElementById("taskDescription").value = task.description;
+  document.getElementById("taskReward").value = task.reward;
+
+  document.querySelector("#taskForm button[type='submit']").textContent =
+    "Update challenge ↗";
+
+  document.getElementById("formMessage").textContent =
+    "You're editing this challenge.";
+
+  document.getElementById("publish").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
 /* CREATE A CHALLENGE */
 
 document.getElementById("taskForm").addEventListener("submit", function(event) {
