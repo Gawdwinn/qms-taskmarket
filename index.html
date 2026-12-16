@@ -454,6 +454,75 @@ nav {
   font-size: 12px;
 }
 
+  /* SOLUTIONS PANEL */
+
+.solutions-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.solutions-content {
+  width: 100%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid rgba(183,148,255,.4);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.solutions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.solutions-header h2 {
+  font-size: 22px;
+}
+
+.close-solutions {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.solution-item {
+  padding: 18px;
+  margin-bottom: 14px;
+  background: rgba(164,119,255,.08);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.solution-item p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.solution-item small {
+  color: #b794ff;
+}
+
+.no-solutions {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 /* PUBLISH FORM */
 
 .publish-section {
