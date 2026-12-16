@@ -522,6 +522,104 @@ nav {
   width: 100%;
 }
 
+/* CUSTOM CATEGORY DROPDOWN */
+
+.category-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.category-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: #090910;
+  color: white;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 13px;
+  text-align: left;
+  font-size: 14px;
+  outline: none;
+  transition: .25s;
+}
+
+.category-trigger:hover,
+.category-dropdown.open .category-trigger,
+.category-trigger:focus-visible {
+  border-color: var(--purple);
+  box-shadow: 0 0 18px rgba(164,119,255,.12);
+}
+
+.category-chevron {
+  color: var(--purple-light);
+  font-size: 20px;
+  transition: transform .25s;
+}
+
+.category-dropdown.open .category-chevron {
+  transform: rotate(180deg);
+}
+
+.category-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  padding: 8px;
+  background: #11111d;
+  border: 1px solid rgba(164,119,255,.35);
+  border-radius: 16px;
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.5),
+    0 0 20px rgba(164,119,255,.08);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: .2s ease;
+}
+
+.category-dropdown.open .category-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.category-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 12px;
+  background: transparent;
+  color: #e9e3f5;
+  border: none;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.category-option:hover,
+.category-option.selected {
+  background: rgba(164,119,255,.12);
+  color: var(--purple-light);
+}
+
+.category-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(164,119,255,.12);
+  color: var(--purple-light);
+  border-radius: 8px;
+  font-size: 17px;
+}
+
 #formMessage {
   color: #75eac5;
   margin-top: 18px;
@@ -814,14 +912,59 @@ footer strong {
 
       <div class="form-group">
         <label for="taskCategory">Category</label>
-        <select id="taskCategory" required>
-          <option value="">Choose a category</option>
-          <option>Portfolio Optimization</option>
-          <option>Vehicle Routing</option>
-          <option>Scheduling</option>
-          <option>Resource Allocation</option>
-          <option>Other</option>
-        </select>
+
+        <div class="category-dropdown" id="categoryDropdown">
+
+          <input type="hidden" id="taskCategory" value="">
+
+          <button
+            type="button"
+            class="category-trigger"
+            id="categoryTrigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="categoryMenu"
+            onclick="toggleCategoryDropdown()">
+
+            <span id="categoryLabel">Choose a category</span>
+            <span class="category-chevron">⌄</span>
+
+          </button>
+
+          <div class="category-menu" id="categoryMenu">
+
+            <button type="button" class="category-option"
+              onclick="selectCategory('Portfolio Optimization')">
+              <span class="category-icon">▥</span>
+              <span>Portfolio Optimization</span>
+            </button>
+
+            <button type="button" class="category-option"
+              onclick="selectCategory('Vehicle Routing')">
+              <span class="category-icon">⌁</span>
+              <span>Vehicle Routing</span>
+            </button>
+
+            <button type="button" class="category-option"
+              onclick="selectCategory('Scheduling')">
+              <span class="category-icon">◷</span>
+              <span>Scheduling</span>
+            </button>
+
+            <button type="button" class="category-option"
+              onclick="selectCategory('Resource Allocation')">
+              <span class="category-icon">◇</span>
+              <span>Resource Allocation</span>
+            </button>
+
+            <button type="button" class="category-option"
+              onclick="selectCategory('Other')">
+              <span class="category-icon">＋</span>
+              <span>Other</span>
+            </button>
+
+          </div>
+        </div>
       </div>
 
       <div class="form-group">
@@ -896,160 +1039,4 @@ const starterTasks = [
 function getTasks() {
   const saved = localStorage.getItem("qmsTaskMarketTasks");
 
-  if (saved) {
-    return JSON.parse(saved);
-  }
-
-  localStorage.setItem(
-    "qmsTaskMarketTasks",
-    JSON.stringify(starterTasks)
-  );
-
-  return starterTasks;
-}
-
-function saveTasks(tasks) {
-  localStorage.setItem(
-    "qmsTaskMarketTasks",
-    JSON.stringify(tasks)
-  );
-}
-
-/* DISPLAY CHALLENGES */
-
-function renderTasks() {
-  const tasks = getTasks();
-  const grid = document.getElementById("taskGrid");
-
-  grid.innerHTML = "";
-
-  tasks.forEach(task => {
-    const card = document.createElement("article");
-    card.className = "task-card";
-
-    card.innerHTML = `
-      <span class="task-category">${escapeHTML(task.category)}</span>
-      <h3>${escapeHTML(task.title)}</h3>
-      <p>${escapeHTML(task.description)}</p>
-
-      <div class="task-bottom">
-        <span class="reward">${escapeHTML(task.reward)}</span>
-        <button onclick="submitSolution(${Number(task.id)})">
-          Submit solution ↗
-        </button>
-      </div>
-    `;
-
-    grid.appendChild(card);
-  });
-}
-
-/* BASIC HTML SAFETY */
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
-}
-
-/* OPEN PUBLISH FORM */
-
-function showPublishForm() {
-  document.getElementById("publish").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  setTimeout(() => {
-    document.getElementById("taskTitle").focus();
-  }, 500);
-}
-
-function goToMarketplace() {
-  document.getElementById("marketplace").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-/* CREATE A CHALLENGE */
-
-document.getElementById("taskForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const title = document.getElementById("taskTitle").value.trim();
-  const category = document.getElementById("taskCategory").value;
-  const description = document.getElementById("taskDescription").value.trim();
-  const reward = document.getElementById("taskReward").value.trim();
-
-  if (!title || !category || !description || !reward) {
-    return;
-  }
-
-  const tasks = getTasks();
-
-  const newTask = {
-    id: Date.now(),
-    title,
-    category,
-    description,
-    reward,
-    status: "Open"
-  };
-
-  tasks.unshift(newTask);
-  saveTasks(tasks);
-  renderTasks();
-
-  document.getElementById("taskForm").reset();
-
-  document.getElementById("formMessage").textContent =
-    "Your challenge has been added to the prototype marketplace.";
-
-  setTimeout(() => {
-    document.getElementById("formMessage").textContent = "";
-  }, 5000);
-
-  goToMarketplace();
-});
-
-/* SUBMIT A SOLUTION */
-
-function submitSolution(taskId) {
-  const tasks = getTasks();
-  const task = tasks.find(item => item.id === taskId);
-
-  if (!task) return;
-
-  const solution = prompt(
-    "Share your proposed approach for: " + task.title
-  );
-
-  if (solution && solution.trim()) {
-    const solutions = JSON.parse(
-      localStorage.getItem("qmsTaskMarketSolutions") || "[]"
-    );
-
-    solutions.push({
-      taskId,
-      taskTitle: task.title,
-      solution: solution.trim(),
-      submittedAt: new Date().toISOString()
-    });
-
-    localStorage.setItem(
-      "qmsTaskMarketSolutions",
-      JSON.stringify(solutions)
-    );
-
-    alert("Your proposed solution has been recorded in this prototype.");
-  }
-}
-
-/* INITIALIZE */
-
-renderTa
+  if (save
