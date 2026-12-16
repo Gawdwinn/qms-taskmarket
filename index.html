@@ -19,15 +19,9 @@
   --border: rgba(177,139,255,.2);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -36,13 +30,8 @@ body {
   overflow-x: hidden;
 }
 
-button, input, textarea, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
 
 /* NAVIGATION */
 
@@ -91,9 +80,7 @@ nav {
   letter-spacing: -1px;
 }
 
-.brand-name span {
-  color: var(--purple-light);
-}
+.brand-name span { color: var(--purple-light); }
 
 .nav-right {
   display: flex;
@@ -280,12 +267,8 @@ nav {
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 25%, #e0caff 0%, #b28aff 15%, #8b50ec 43%, #49247f 75%, #171025 100%);
-  box-shadow:
-    0 0 55px rgba(163,104,255,.55),
-    inset -20px -25px 35px rgba(0,0,0,.45),
-    inset 10px 10px 25px rgba(255,255,255,.2);
+  background: radial-gradient(circle at 32% 25%, #e0caff 0%, #b28aff 15%, #8b50ec 43%, #49247f 75%, #171025 100%);
+  box-shadow: 0 0 55px rgba(163,104,255,.55), inset -20px -25px 35px rgba(0,0,0,.45), inset 10px 10px 25px rgba(255,255,255,.2);
   position: relative;
   z-index: 2;
   animation: float 5s ease-in-out infinite;
@@ -345,9 +328,7 @@ nav {
   margin-bottom: 14px;
 }
 
-.float-card strong {
-  font-size: 17px;
-}
+.float-card strong { font-size: 17px; }
 
 .card-one { top: 12%; left: 2%; }
 .card-two { top: 36%; right: 1%; }
@@ -456,9 +437,7 @@ nav {
 
 /* PUBLISH FORM */
 
-.publish-section {
-  padding: 90px 4%;
-}
+.publish-section { padding: 90px 4%; }
 
 .form-box {
   max-width: 760px;
@@ -480,9 +459,7 @@ nav {
   margin-bottom: 30px;
 }
 
-.form-group {
-  margin-bottom: 20px;
-}
+.form-group { margin-bottom: 20px; }
 
 .form-group label {
   display: block;
@@ -492,8 +469,7 @@ nav {
 }
 
 .form-group input,
-.form-group textarea,
-.form-group select {
+.form-group textarea {
   width: 100%;
   background: #090910;
   color: white;
@@ -504,8 +480,7 @@ nav {
 }
 
 .form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
+.form-group textarea:focus {
   border-color: var(--purple);
 }
 
@@ -514,13 +489,7 @@ nav {
   resize: vertical;
 }
 
-.form-group select option {
-  background: #11111d;
-}
-
-.form-box .primary-btn {
-  width: 100%;
-}
+.form-box .primary-btn { width: 100%; }
 
 /* CUSTOM CATEGORY DROPDOWN */
 
@@ -571,9 +540,7 @@ nav {
   background: #11111d;
   border: 1px solid rgba(164,119,255,.35);
   border-radius: 16px;
-  box-shadow:
-    0 15px 40px rgba(0,0,0,.5),
-    0 0 20px rgba(164,119,255,.08);
+  box-shadow: 0 15px 40px rgba(0,0,0,.5), 0 0 20px rgba(164,119,255,.08);
   z-index: 30;
   opacity: 0;
   visibility: hidden;
@@ -637,9 +604,7 @@ footer {
   line-height: 1.8;
 }
 
-footer strong {
-  color: var(--purple-light);
-}
+footer strong { color: var(--purple-light); }
 
 /* RESPONSIVE */
 
@@ -655,21 +620,10 @@ footer strong {
     border-radius: 17px;
   }
 
-  .logo svg {
-    width: 30px;
-  }
-
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .nav-right {
-    gap: 12px;
-  }
-
-  .nav-right a {
-    display: none;
-  }
+  .logo svg { width: 30px; }
+  .brand-name { font-size: 18px; }
+  .nav-right { gap: 12px; }
+  .nav-right a { display: none; }
 
   .nav-right .primary-btn {
     padding: 14px 15px;
@@ -677,13 +631,8 @@ footer strong {
     border-radius: 13px;
   }
 
-  .hero {
-    padding-top: 80px;
-  }
-
-  .hero h1 {
-    letter-spacing: -3px;
-  }
+  .hero { padding-top: 80px; }
+  .hero h1 { letter-spacing: -3px; }
 
   .hero-description {
     font-size: 16px;
@@ -696,9 +645,7 @@ footer strong {
     margin-bottom: 40px;
   }
 
-  .hero-buttons button {
-    width: 100%;
-  }
+  .hero-buttons button { width: 100%; }
 
   .orbit-scene {
     height: 480px;
@@ -730,31 +677,20 @@ footer strong {
     padding: 18px;
   }
 
-  .float-card strong {
-    font-size: 13px;
-  }
-
-  .float-card small {
-    font-size: 8px;
-  }
+  .float-card strong { font-size: 13px; }
+  .float-card small { font-size: 8px; }
 
   .card-one { top: 5%; left: 1%; }
   .card-two { top: 34%; right: 0; }
   .card-three { bottom: 4%; left: 1%; }
 
-  .task-grid {
-    grid-template-columns: 1fr;
-  }
+  .task-grid { grid-template-columns: 1fr; }
 
-  .form-box {
-    padding: 25px 20px;
-  }
+  .form-box { padding: 25px 20px; }
 }
 
 @media(max-width: 390px) {
-  .brand-name {
-    font-size: 15px;
-  }
+  .brand-name { font-size: 15px; }
 
   .nav-right .primary-btn {
     padding: 12px 10px;
@@ -766,16 +702,12 @@ footer strong {
     padding: 14px;
   }
 
-  .float-card strong {
-    font-size: 11px;
-  }
+  .float-card strong { font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
-
-<!-- NAVIGATION -->
 
 <nav>
   <a href="#" class="brand">
@@ -796,8 +728,6 @@ footer strong {
     <button class="primary-btn" onclick="showPublishForm()">Publish a task ↗</button>
   </div>
 </nav>
-
-<!-- HERO -->
 
 <header class="hero">
 
@@ -833,14 +763,10 @@ footer strong {
     around useful computation on QMS.
   </p>
 
-  <!-- ANIMATED ORBITAL ILLUSTRATION -->
-
   <div class="orbit-scene">
-
     <div class="orbit"></div>
     <div class="orbit two"></div>
     <div class="orbit three"></div>
-
     <div class="planet"></div>
 
     <div class="diamond d1"></div>
@@ -862,12 +788,9 @@ footer strong {
       <small>BUILT AROUND</small>
       <strong>Useful computation</strong>
     </div>
-
   </div>
 
 </header>
-
-<!-- MARKETPLACE -->
 
 <section class="marketplace" id="marketplace">
   <div class="section-wrap">
@@ -888,8 +811,6 @@ footer strong {
 
   </div>
 </section>
-
-<!-- PUBLISH FORM -->
 
 <section class="publish-section" id="publish">
   <div class="form-box">
@@ -917,14 +838,12 @@ footer strong {
 
           <input type="hidden" id="taskCategory" value="">
 
-          <button
-            type="button"
+          <button type="button"
             class="category-trigger"
             id="categoryTrigger"
             aria-expanded="false"
             aria-haspopup="true"
-            aria-controls="categoryMenu"
-            onclick="toggleCategoryDropdown()">
+            aria-controls="categoryMenu">
 
             <span id="categoryLabel">Choose a category</span>
             <span class="category-chevron">⌄</span>
@@ -934,31 +853,31 @@ footer strong {
           <div class="category-menu" id="categoryMenu">
 
             <button type="button" class="category-option"
-              onclick="selectCategory('Portfolio Optimization')">
+              data-category="Portfolio Optimization">
               <span class="category-icon">▥</span>
               <span>Portfolio Optimization</span>
             </button>
 
             <button type="button" class="category-option"
-              onclick="selectCategory('Vehicle Routing')">
+              data-category="Vehicle Routing">
               <span class="category-icon">⌁</span>
               <span>Vehicle Routing</span>
             </button>
 
             <button type="button" class="category-option"
-              onclick="selectCategory('Scheduling')">
+              data-category="Scheduling">
               <span class="category-icon">◷</span>
               <span>Scheduling</span>
             </button>
 
             <button type="button" class="category-option"
-              onclick="selectCategory('Resource Allocation')">
+              data-category="Resource Allocation">
               <span class="category-icon">◇</span>
               <span>Resource Allocation</span>
             </button>
 
             <button type="button" class="category-option"
-              onclick="selectCategory('Other')">
+              data-category="Other">
               <span class="category-icon">＋</span>
               <span>Other</span>
             </button>
@@ -988,11 +907,8 @@ footer strong {
       <p id="formMessage"></p>
 
     </form>
-
   </div>
 </section>
-
-<!-- FOOTER -->
 
 <footer>
   <p><strong>QMS TaskMarket</strong></p>
@@ -1036,7 +952,36 @@ const starterTasks = [
   }
 ];
 
-function getTasks() {
-  const saved = localStorage.getItem("qmsTaskMarketTasks");
+/* TASK STORAGE */
 
-  if (save
+function getTasks() {
+  try {
+    const saved = localStorage.getItem("qmsTaskMarketTasks");
+
+    if (saved) {
+      return JSON.parse(saved);
+    }
+  } catch (error) {
+    console.error("Could not load saved tasks:", error);
+  }
+
+  localStorage.setItem(
+    "qmsTaskMarketTasks",
+    JSON.stringify(starterTasks)
+  );
+
+  return starterTasks;
+}
+
+function saveTasks(tasks) {
+  localStorage.setItem(
+    "qmsTaskMarketTasks",
+    JSON.stringify(tasks)
+  );
+}
+
+/* DISPLAY CHALLENGES */
+
+function renderTasks() {
+  const tasks = getTasks();
+  const grid = document.getEleme
