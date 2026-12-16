@@ -1039,7 +1039,7 @@ function renderTasks() {
   });
 }
 
-  /* VIEW SUBMITTED SOLUTIONS */
+/* VIEW SUBMITTED SOLUTIONS */
 
 function viewSolutions(taskId) {
   const tasks = getTasks();
@@ -1055,21 +1055,48 @@ function viewSolutions(taskId) {
     item => item.taskId === taskId
   );
 
+  document.getElementById("solutionsTitle").textContent =
+    "Solutions: " + task.title;
+
+  const solutionsList = document.getElementById("solutionsList");
+
+  solutionsList.innerHTML = "";
+
   if (taskSolutions.length === 0) {
-    alert("No solutions have been submitted for this challenge yet.");
-    return;
+    solutionsList.innerHTML = `
+      <p class="no-solutions">
+        No solutions have been submitted for this challenge yet.
+      </p>
+    `;
+  } else {
+    taskSolutions.forEach((item, index) => {
+      const solutionCard = document.createElement("div");
+
+      solutionCard.className = "solution-item";
+
+      const solutionText = document.createElement("p");
+      solutionText.textContent = (index + 1) + ". " + item.solution;
+
+      const date = document.createElement("small");
+      date.textContent = "Submitted: " +
+        new Date(item.submittedAt).toLocaleString();
+
+      solutionCard.appendChild(solutionText);
+      solutionCard.appendChild(date);
+
+      solutionsList.appendChild(solutionCard);
+    });
   }
 
-  let message = "Solutions for: " + task.title + "\n\n";
-
-  taskSolutions.forEach((item, index) => {
-    message +=
-      (index + 1) + ". " + item.solution + "\n\n";
-  });
-
-  alert(message);
+  document.getElementById("solutionsPanel").style.display = "flex";
 }
 
+/* CLOSE SOLUTIONS PANEL */
+
+function closeSolutions() {
+  document.getElementById("solutionsPanel").style.display = "none";
+}
+  
 /* BASIC HTML SAFETY */
 
 function escapeHTML(value) {
