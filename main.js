@@ -1,0 +1,160 @@
+import { ctx } from "./state-app.js";
+import { QMS_TESTNET } from "./config.js";
+import { $, $$, mount, html, isModalOpen, closeModal } from "./utils-dom.js";
+import { shortAddr } from "./utils-format.js";
+import * as store from "./state-store.js";
+import * as chain from "./services-chain.js";
+import { getContractAddress } from "./services-contract.js";
+import { initSelects } from "./components-select.js";
+import { startOrb } from "./components-orb.js";
+import { renderHome } from "./pages-home.js";
+import { renderMarketplace, renderResults, modeBanner } from "./pages-marketplace.js";
+import { renderDashboard } from "./pages-dashboard.js";
+import { renderNetwork } from "./pages-network.js";
+import * as actions from "./actions.js";
+
+const app = $("#app");
+let stopOrb = null;
+let currentRoute = "";
+
+/* ───────────── routing ───────────── */
+function parseRoute() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const [name, sub] = h.split("/");
+  if (name === "marketplace") return { name };
+  if (name === "dashboard") return { name, sub: sub === "solver" ? "solver" : "client" };
+  if (name === "network") return { name };
+  return { name: "home" };
+}
+
+function render() {
+  const r = parseRoute();
+  const changed = r.name !== currentRoute;
+  currentRoute = r.name;
+  if (r.name === "dashboard") ctx.dashTab = r.sub;
+  stopOrb?.(); stopOrb = null;
+
+  const page = { home: () => renderHome(ctx), marketplace: () => renderMarketplace(ctx, ctx.filters), dashboard: () => renderDashboard(ctx, ctx.dashTab), network: () => renderNetwork(ctx) }[r.name]();
+  mount(app, page);
+
+  $$("[data-route]").forEach((a) => (a.getAttribute("data-route") === r.name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $("#mobileMenu").classList.remove("open");
+  $("[data-action=nav-toggle]").setAttribute("aria-expanded", "false");
+  if (r.name === "home") stopOrb = startOrb($("#orb"));
+  if (changed) window.scrollTo({ top: 0 });
+  applyNet();
+}
+
+/** Re-render in place without destroying inputs the user is typing in. */
+let booted = false;
+function refreshView(full = false) {
+  if (!booted) return; // store/chain events can fire before the first render
+  if (full) return render();
+  const r = parseRoute().name;
+  if (r === "marketplace") {
+    const banner = $("#modeBanner"), results = $("#results");
+    if (!banner || !results) return render();
+    mount(banner, modeBanner(ctx));
+    mount(results, renderResults(ctx, ctx.filters));
+  } else if (r === "network") {
+    if (!document.activeElement?.matches?.("#contractInput")) render();
+  } else render();
+}
+actions.setRefreshView(refreshView);
+
+/* ───────────── nav (wallet + network pill) ───────────── */
+function renderNav() {
+  const w = ctx.walletState;
+  const btn = $("#walletBtn");
+  btn.textContent = w.connected ? shortAddr(w.account) : "Connect wallet";
+  btn.classList.toggle("btn-primary", !w.connected);
+  btn.setAttribute("aria-label", w.connected ? `Wallet ${w.account}` : "Connect wallet");
+  const pill = $("#netPill");
+  if (w.connected && !w.onQms) {
+    pill.className = "pill warn hide-sm";
+    pill.dataset.action = "switch-network";
+    mount(pill, html`<i class="dot wait"></i>Wrong network · switch`);
+    return;
+  }
+  delete pill.dataset.action;
+  const { state } = ctx.net;
+  pill.className = `pill hide-sm ${state === "ok" ? "ok" : state === "error" ? "bad" : ""}`;
+  mount(pill, html`<i class="dot ${state === "ok" ? "" : state === "error" ? "off" : "wait"}"></i>${QMS_TESTNET.name} <small>${state === "ok" ? "LIVE" : state === "error" ? "OFFLINE" : "…"}</small>`);
+}
+
+/* ───────────── live network status ───────────── */
+function applyNet() {
+  const n = ctx.net;
+  const set = (name, text) => $$(`[data-bind="${name}"]`).forEach((el) => (el.textContent = text));
+  set("block", n.state === "ok" ? `#${n.block.toLocaleString("en-US")}` : "—");
+  set("latency", n.state === "ok" ? `${n.latencyMs} ms` : "—");
+  set("statusText", n.state === "ok" ? (n.chainOk ? "Online · chain ID verified" : "Online · UNEXPECTED chain ID") : n.state === "error" ? "RPC unreachable" : "Checking…");
+  set("chainText", n.state === "ok" ? `${n.chainId} ${n.chainOk ? "✓" : "✗ (expected 19480)"}` : `${QMS_TESTNET.chainId} (expected)`);
+  $$('[data-bind="dot"], [data-bind="dot2"]').forEach((el) => {
+    el.classList.toggle("wait", n.state === "loading");
+    el.classList.toggle("off", n.state === "error" || (n.state === "ok" && !n.chainOk));
+  });
+}
+
+async function pollNetwork() {
+  try {
+    const s = await chain.getNetworkStatus();
+    ctx.net = { state: "ok", block: s.block, latencyMs: s.latencyMs, chainOk: s.chainOk, chainId: s.chainId };
+  } catch {
+    ctx.net = { ...ctx.net, state: "error" };
+  }
+  renderNav();
+  applyNet();
+}
+
+/* ───────────── events ───────────── */
+document.addEventListener("click", actions.onClick);
+document.addEventListener("submit", actions.onSubmit);
+document.addEventListener("input", (e) => {
+  actions.clearFieldError(e.target);
+  if (e.target.id === "searchBox") { ctx.filters.search = e.target.value; refreshView(); }
+});
+document.addEventListener("change", (e) => {
+  if (!e.target.closest?.("#toolbar") || !e.target.name) return;
+  ctx.filters[e.target.name] = e.target.value;
+  refreshView();
+});
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest?.("#hasSubs");
+  if (!chip) return;
+  ctx.filters.hasSubmissions = !ctx.filters.hasSubmissions;
+  chip.setAttribute("aria-pressed", String(ctx.filters.hasSubmissions));
+  refreshView();
+});
+document.addEventListener("keydown", (e) => {
+  if (!isModalOpen()) return;
+  if (e.key === "Escape") return closeModal();
+  if (e.key !== "Tab") return;
+  // keep focus inside the dialog
+  const items = $$("button:not(:disabled), a[href], input:not([type=hidden]):not(:disabled), textarea, summary, [tabindex='0']", $(".modal")).filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+window.addEventListener("hashchange", () => { if (isModalOpen()) closeModal(); render(); });
+
+store.subscribe(() => { if (document.readyState !== "loading") refreshView(); });
+chain.onWalletChange((s) => {
+  ctx.walletState = s;
+  ctx.wallet = s.account || "";
+  renderNav();
+  refreshView(true);
+});
+
+/* ───────────── boot ───────────── */
+store.loadLocal();
+initSelects();
+chain.discoverWallets();
+booted = true;
+render();
+renderNav();
+pollNetwork();
+setInterval(pollNetwork, 15000);
+actions.refreshChain();
+actions.restoreWallet();
