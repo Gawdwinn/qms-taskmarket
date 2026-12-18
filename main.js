@@ -6,7 +6,7 @@ import * as store from "./state-store.js";
 import * as chain from "./services-chain.js";
 import { getContractAddress } from "./services-contract.js";
 import { initSelects } from "./components-select.js";
-import { startOrb } from "./components-orb.js";
+import { startLandscape } from "./components-landscape.js";
 import { renderHome } from "./pages-home.js";
 import { renderMarketplace, renderResults, modeBanner } from "./pages-marketplace.js";
 import { renderDashboard } from "./pages-dashboard.js";
@@ -40,7 +40,7 @@ function render() {
   $$("[data-route]").forEach((a) => (a.getAttribute("data-route") === r.name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   $("#mobileMenu").classList.remove("open");
   $("[data-action=nav-toggle]").setAttribute("aria-expanded", "false");
-  if (r.name === "home") stopOrb = startOrb($("#orb"));
+  if (r.name === "home") stopOrb = startLandscape($("#landscape"));
   if (changed) window.scrollTo({ top: 0 });
   applyNet();
 }

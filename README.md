@@ -97,7 +97,7 @@ src/
     validate.js            input normalisation + validation (same rules for local and on-chain)
     dom.js                 escaping html`` templates, modal, toasts
     format.js              units, dates
-  components/              cards, modals, custom select, tx bar, orb canvas
+  components/              cards, modals, custom select, tx bar, landscape canvas
   pages/                   home, marketplace, dashboard, network
   styles/                  base.css, components.css
 contracts/TaskMarketplace.sol
