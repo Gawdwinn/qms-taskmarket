@@ -149,14 +149,17 @@ function openPublish(editKey = "") {
   const chainReady = !!ctx.chain.address;
   openModal(M.challengeFormModal({
     challenge, chainReady,
-    chainReason: "Escrow needs a deployed TaskMarketplace contract. Add its address on the Network page to enable this.",
+    chainReason: "On-chain publishing needs a deployed TaskMarketplace contract. Add its address on the Network page to enable this.",
   }), { size: "md" });
 }
 
 async function submitChallengeForm(form) {
   const fd = new FormData(form);
   const raw = Object.fromEntries(fd);
+  const editingNow = !!form.dataset.edit;
+  const onchain = !editingNow && fd.get("onchain") === "on";
   raw.escrow = fd.get("escrow") === "on";
+  if (!editingNow && raw.escrow && !onchain) return toast("Escrow needs on-chain publishing. Turn on “Publish on-chain”, or turn escrow off.", "error");
   if (raw.escrow) raw.rewardAsset = "QMS";
   const input = normaliseChallengeInput(raw);
   if (!showErrors(form, validateChallenge(input))) return;
@@ -169,16 +172,21 @@ async function submitChallengeForm(form) {
     return toast("Challenge updated.", "success");
   }
 
-  if (!input.escrow) {
+  if (!onchain) {
     const { escrow, ...fields } = input;
     store.createLocalChallenge(fields);
     closeModal();
     return toast("Challenge published locally. It's stored in this browser only.", "success");
   }
 
-  // on-chain: ask for an explicit second click before any funds are committed
-  const amount = parseUnits(input.rewardAmount);
-  if (form.dataset.confirm !== "1") {
+  // on-chain without escrow: nothing is locked, so the reward is just text and cannot be paid by the contract
+  if (!input.escrow && input.rewardAmount) {
+    showErrors(form, { rewardAmount: "Only an escrowed reward is stored on-chain. Turn on escrow to lock it, or clear this field." });
+    return;
+  }
+  const amount = input.escrow ? parseUnits(input.rewardAmount) : 0n;
+  // escrow: ask for an explicit second click before any funds are committed
+  if (input.escrow && form.dataset.confirm !== "1") {
     form.dataset.confirm = "1";
     const box = document.createElement("div");
     box.className = "notice warn";
@@ -193,7 +201,7 @@ async function submitChallengeForm(form) {
   setBusy(btn, true);
   closeModal();
   const ok = await runTx("Publishing challenge", (addr, onSent) => contract.publishChallenge(addr, input, amount, onSent));
-  if (ok) toast("Challenge published on QMS Testnet.", "success");
+  if (ok) toast(input.escrow ? "Challenge published on QMS Testnet with the reward in escrow." : "Challenge published on QMS Testnet.", "success");
 }
 
 /* ───────────────────────── submit solution ───────────────────────── */

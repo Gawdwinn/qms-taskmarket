@@ -10,8 +10,8 @@ const STATUS_ROWS = [
   ["Client & solver dashboards", "Implemented", "Counts derive from the same records as the marketplace."],
   ["Wallet connection (EIP-1193 / EIP-6963)", "Implemented", "Adds/switches to QMS Testnet using the values in the QMS docs. Exercised against a mock wallet; try it with your own wallet."],
   ["Live block, latency, chain-ID check", "Implemented", "Read straight from the public QMS Testnet RPC."],
-  ["TaskMarketplace escrow contract", "Written · not yet deployed", "contracts/TaskMarketplace.sol. Compile and deploy it (see README), then paste the address below."],
-  ["On-chain challenge, submission, accept, refund", "Wired · needs deployment", "The front end calls the contract. Not yet confirmed against a live deployment."],
+  ["TaskMarketplace escrow contract", "Implemented · testnet", "contracts/TaskMarketplace.sol is deployed on QMS Testnet by the project author. Testnet prototype: not audited."],
+  ["On-chain challenge, submission, accept", "Implemented · testnet", "Publish, submit and accept-and-pay have been run on QMS Testnet. Cancel & refund has so far only been tested against a mock."],
   ["Native QMS useful-work marketplace (QUBO jobs)", "Planned by QMS (v2)", "Per the QMS docs, client problems on the protocol marketplace arrive in QMS v2. This app does not use it yet."],
   ["Backend / shared off-chain storage", "Not built", "Local challenges live in your browser only. On-chain challenges are shared."],
 ];

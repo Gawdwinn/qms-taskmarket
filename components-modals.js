@@ -40,12 +40,18 @@ export function challengeFormModal({ challenge = null, chainReady = false, chain
     </div>
     ${field("f-amount", "Reward amount", html`<input id="f-amount" name="rewardAmount" type="text" inputmode="decimal" placeholder="e.g. 50 (leave empty for “to be discussed”)" value="${c.rewardAmount || ""}" />`, { name: "rewardAmount" })}
     ${editing ? "" : html`<label class="switch ${chainReady ? "" : "disabled"}">
+      <input type="checkbox" name="onchain" ${chainReady ? "checked" : "disabled"} />
+      <span class="track"></span>
+      <span><strong>Publish on-chain (QMS Testnet)</strong>
+        <small>${chainReady
+          ? "Recorded in the marketplace contract through your wallet (a small network fee applies). Turn off to save it in this browser only."
+          : chainReason}</small></span>
+    </label>
+    <label class="switch ${chainReady ? "" : "disabled"}">
       <input type="checkbox" name="escrow" ${chainReady ? "" : "disabled"} />
       <span class="track"></span>
-      <span><strong>Lock the reward in escrow on QMS Testnet</strong>
-        <small>${chainReady
-          ? "Publishes on-chain via your wallet and holds the reward in the contract until you accept a solution. Always in QMS."
-          : chainReason}</small></span>
+      <span><strong>Lock the reward in escrow</strong>
+        <small>On-chain only. Holds the reward (in QMS) in the contract until you accept a solution. Needs a deadline and a reward amount.</small></span>
     </label>`}
     <div class="form-actions">
       <button type="button" class="btn" data-action="close-modal">Cancel</button>
