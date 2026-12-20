@@ -11,7 +11,7 @@ const STATUS_ROWS = [
   ["Wallet connection (EIP-1193 / EIP-6963)", "Implemented", "Adds/switches to QMS Testnet using the values in the QMS docs. Exercised against a mock wallet; try it with your own wallet."],
   ["Live block, latency, chain-ID check", "Implemented", "Read straight from the public QMS Testnet RPC."],
   ["TaskMarketplace escrow contract", "Implemented · testnet", "contracts/TaskMarketplace.sol is deployed on QMS Testnet by the project author. Testnet prototype: not audited."],
-  ["On-chain challenge, submission, accept", "Implemented · testnet", "Publish, submit and accept-and-pay have been run on QMS Testnet. Cancel & refund has so far only been tested against a mock."],
+  ["On-chain challenge, submission, accept, refund", "Implemented · testnet", "Publish, submit, accept-and-pay and cancel-with-refund have been run on QMS Testnet. Not audited."],
   ["Native QMS useful-work marketplace (QUBO jobs)", "Planned by QMS (v2)", "Per the QMS docs, client problems on the protocol marketplace arrive in QMS v2. This app does not use it yet."],
   ["Backend / shared off-chain storage", "Not built", "Local challenges live in your browser only. On-chain challenges are shared."],
 ];
