@@ -8,24 +8,38 @@ Built for the QMS Network Builder Program. No framework, no build step, no runti
 
 ---
 
-## Read this first: what is real and what isn't
+## Live deployment (QMS Testnet)
+
+| | |
+|---|---|
+| Live app | https://qms-taskmarket.vercel.app |
+| Network | QMS Testnet, chain ID 19480 |
+| Contract | [`0xcCdE64031D8aF5FcfAED1ccD60Fa24808a0a1D78`](https://testnet.qmsscan.io/address/0xcCdE64031D8aF5FcfAED1ccD60Fa24808a0a1D78) |
+| Deployment tx | [`0xd35f9433b9cdc88b0564ba9b16ef4be61fc76df058290b5d0ed40d530a627f80`](https://testnet.qmsscan.io/tx/0xd35f9433b9cdc88b0564ba9b16ef4be61fc76df058290b5d0ed40d530a627f80) |
+| Compiler | Solidity 0.8.34, Via IR, deployed through Remix with an injected wallet |
+
+**Browser warning:** MetaMask may show a warning on this demo because it is hosted on a shared `vercel.app` subdomain. This is an independent, open-source testnet prototype. Please use a test-only wallet with no real funds.
+
+---
+
+## What is real and what isn't
 
 | Area | Status |
 |---|---|
 | Marketplace: publish, browse, search, filter, sort | **Implemented**, tested in a browser |
-| Lifecycle Open → In Progress → Completed (+ Cancelled on-chain) | **Implemented**, tested |
-| Client and solver dashboards | **Implemented**, tested |
-| Custom dropdowns, modals, validation, empty/loading/error states, mobile layout | **Implemented**, tested at 390px and 1280px |
+| Lifecycle Open → In Progress → Completed (+ Cancelled on-chain) | **Implemented** |
+| Client and solver dashboards | **Implemented** |
 | Live block / latency / chain-ID from the public QMS RPC | **Implemented** |
-| Wallet connect (EIP-1193 + EIP-6963), add/switch to QMS Testnet | **Implemented**, tested against a *mock* wallet only |
-| `contracts/TaskMarketplace.sol` (escrow, accept, refund) | **Written, not compiled, not deployed, not audited** |
-| On-chain create / submit / accept / cancel from the UI | **Wired, tested against a JS model of the contract**, never against a live deployment |
+| Wallet connect (EIP-1193 + EIP-6963), add/switch to QMS Testnet | **Implemented**, used with MetaMask on QMS Testnet |
+| `TaskMarketplace.sol` (escrow, accept, refund) | **Deployed on QMS Testnet. Not audited.** |
+| On-chain publish, submit and accept-and-pay | **Run on QMS Testnet** (publish, submit from a second wallet, accept; escrow paid to the solver) |
+| On-chain cancel and refund | **Wired; so far only tested against a mock** |
 | QMS's native proof-of-useful-work marketplace (QUBO jobs) | **Not used.** The QMS docs place client job submission in QMS v2 |
-| Shared backend | **Not built.** Local challenges live in one browser |
+| Shared backend | **Not built.** Local-mode challenges live in one browser; on-chain ones are shared |
 
-Until you deploy the contract and paste its address, the app runs in **local prototype mode**. Every record is badged **Local** or **⛓ On-chain**, and local actions are never shown as blockchain transactions.
+Publishing is on-chain by default, with or without escrow. A **Local** switch saves a challenge in the browser only. Every record is badged **Local**, **⛓ On-chain** or **Sample**, and local actions are never presented as blockchain transactions.
 
-Please don't describe the project as "QMS-integrated" in your application until you have deployed the contract and completed the checklist under *Verify on a real network* below. Until then, say: "wallet and network integration implemented; escrow contract written and awaiting testnet deployment."
+This is a testnet prototype and has not been audited. Do not use it with real funds.
 
 ---
 
@@ -56,7 +70,7 @@ The QMS docs (docs.qms.finance → *For developers → Deploy a smart contract*)
 **Easiest: Remix** (remix.ethereum.org)
 1. Create `TaskMarketplace.sol`, paste `contracts/TaskMarketplace.sol`.
 2. Compiler 0.8.24 or newer, EVM version per the QMS docs. Compile. Fix anything it reports.
-3. *Deploy & Run* → Environment *Injected Provider* → your wallet on QMS Testnet (add it from the app's Network page). Get test QMS from the faucet at `https://faucet.testnet.qms.finance`.
+3. Turn **Via IR** on if you get a "stack too deep" error. *Deploy & Run* → Environment *Injected Provider* (this must be inside the MetaMask app browser on a phone) → your wallet on QMS Testnet (add it from the app's Network page). Get test QMS from the faucet at `https://faucet.testnet.qms.finance`.
 4. Deploy. Copy the contract address and the transaction hash.
 5. Check it on `https://testnet.qmsscan.io`.
 
@@ -65,10 +79,10 @@ The QMS docs (docs.qms.finance → *For developers → Deploy a smart contract*)
 - Permanent for every visitor: set `DEPLOYED_CONTRACT.address` in `config.js` and redeploy.
 
 ### Verify on a real network (do this before claiming integration)
-- [ ] Contract compiles with no errors; read it once yourself.
-- [ ] Publish an escrowed challenge: tx confirms on QMSScan, balance drops by the reward.
-- [ ] Submit a solution from a **second** wallet.
-- [ ] Shortlist then accept: solver's balance rises by the reward.
+- [x] Contract compiles (needs Via IR) and deploys
+- [x] Publish an escrowed challenge: tx confirms on QMSScan
+- [x] Submit a solution from a **second** wallet
+- [x] Accept: solver is paid from escrow
 - [ ] Cancel a fresh challenge: refund arrives.
 - [ ] Try cancelling after a shortlist: the app shows the contract's revert reason.
 - [ ] Save QMSScan links and screenshots for your submission.
