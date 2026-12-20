@@ -28,7 +28,7 @@ export const QMS_TESTNET = Object.freeze({
  * on-chain feature is disabled and the app runs in local-prototype mode.
  */
 export const DEPLOYED_CONTRACT = Object.freeze({
-  address: "", // e.g. "0x…" after you deploy contracts/TaskMarketplace.sol
+  address: "0xcCdE64031D8aF5FcfAED1ccD60Fa24808a0a1D78", // e.g. "0x…" after you deploy contracts/TaskMarketplace.sol
   deployBlock: 0, // block number of the deployment tx (speeds up log queries)
 });
 
