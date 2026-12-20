@@ -20,12 +20,10 @@ export const QMS_TESTNET = Object.freeze({
 });
 
 /**
- * The deployed TaskMarketplace contract.
+ * The deployed TaskMarketplace contract on QMS Testnet (chain ID 19480).
  *
- * There is NO deployed address yet — the contract in /contracts has not been
- * deployed by the project author. Until an address is set (here, or at runtime
- * from the "Network" panel, which stores it in this browser only), every
- * on-chain feature is disabled and the app runs in local-prototype mode.
+ * Testnet prototype: not audited. The address can also be overridden at
+ * runtime from the "Network" panel, which stores it in this browser only.
  */
 export const DEPLOYED_CONTRACT = Object.freeze({
   address: "0xcCdE64031D8aF5FcfAED1ccD60Fa24808a0a1D78", // e.g. "0x…" after you deploy contracts/TaskMarketplace.sol
