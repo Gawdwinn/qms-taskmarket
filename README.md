@@ -33,7 +33,7 @@ Built for the QMS Network Builder Program. No framework, no build step, no runti
 | Wallet connect (EIP-1193 + EIP-6963), add/switch to QMS Testnet | **Implemented**, used with MetaMask on QMS Testnet |
 | `TaskMarketplace.sol` (escrow, accept, refund) | **Deployed on QMS Testnet. Not audited.** |
 | On-chain publish, submit and accept-and-pay | **Run on QMS Testnet** (publish, submit from a second wallet, accept; escrow paid to the solver) |
-| On-chain cancel and refund | **Wired; so far only tested against a mock** |
+| On-chain cancel and refund | **Run on QMS Testnet** (escrowed challenge cancelled, reward refunded) | **Wired; so far only tested against a mock** |
 | QMS's native proof-of-useful-work marketplace (QUBO jobs) | **Not used.** The QMS docs place client job submission in QMS v2 |
 | Shared backend | **Not built.** Local-mode challenges live in one browser; on-chain ones are shared |
 
