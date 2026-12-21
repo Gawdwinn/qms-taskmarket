@@ -33,7 +33,7 @@ Built for the QMS Network Builder Program. No framework, no build step, no runti
 | Wallet connect (EIP-1193 + EIP-6963), add/switch to QMS Testnet | **Implemented**, used with MetaMask on QMS Testnet |
 | `TaskMarketplace.sol` (escrow, accept, refund) | **Deployed on QMS Testnet. Not audited.** |
 | On-chain publish, submit and accept-and-pay | **Run on QMS Testnet** (publish, submit from a second wallet, accept; escrow paid to the solver) |
-| On-chain cancel and refund | **Run on QMS Testnet** (escrowed challenge cancelled, reward refunded) | **Wired; so far only tested against a mock** |
+| On-chain cancel and refund | **Run on QMS Testnet** (escrowed challenge cancelled, reward refunded) |
 | QMS's native proof-of-useful-work marketplace (QUBO jobs) | **Not used.** The QMS docs place client job submission in QMS v2 |
 | Shared backend | **Not built.** Local-mode challenges live in one browser; on-chain ones are shared |
 
@@ -48,7 +48,7 @@ This is a testnet prototype and has not been audited. Do not use it with real fu
 ```bash
 node scripts/serve.mjs        # http://localhost:5173  (any static server works)
 node tests/run.mjs            # 46 unit tests, no dependencies
-node tests/e2e.mjs            # 29 browser journeys (needs Playwright + the server running)
+node tests/e2e.mjs            # 30 browser journeys (needs Playwright + the server running)
 ```
 
 Node 18+. The unit tests need nothing installed. The end-to-end tests need Playwright with Chromium (`npm i -D playwright`; the script currently resolves it from a global install path, so edit the `createRequire(...)` line at the top if yours differs).
@@ -83,7 +83,7 @@ The QMS docs (docs.qms.finance → *For developers → Deploy a smart contract*)
 - [x] Publish an escrowed challenge: tx confirms on QMSScan
 - [x] Submit a solution from a **second** wallet
 - [x] Accept: solver is paid from escrow
-- [ ] Cancel a fresh challenge: refund arrives.
+- [x] Cancel a fresh challenge: refund arrives
 - [ ] Try cancelling after a shortlist: the app shows the contract's revert reason.
 - [ ] Save QMSScan links and screenshots for your submission.
 
