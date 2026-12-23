@@ -1,9 +1,17 @@
 import { html } from "./utils-dom.js";
 import { QMS_TESTNET } from "./config.js";
-import { getAllChallenges, STATUS } from "./state-store.js";
+import { getAllChallenges, getAllSubmissions, STATUS } from "./state-store.js";
+import { formatUnits } from "./utils-format.js";
 import { challengeCard } from "./components-cards.js";
 
 export function renderHome(ctx) {
+  // numbers come only from records read off the contract; shown as dashes until a contract is set and loaded
+  const onchain = getAllChallenges().filter((c) => c.source === "chain");
+  const done = onchain.filter((c) => c.status === STATUS.COMPLETED);
+  const paid = done.reduce((t, c) => t + BigInt(c.rewardWei || "0"), 0n);
+  const wallets = new Set([...onchain.map((c) => c.creator), ...getAllSubmissions().filter((x) => x.source === "chain").map((x) => x.solver)].map((a) => String(a).toLowerCase()));
+  const has = !!ctx.chain?.address && onchain.length > 0;
+  const paidTxt = Number(formatUnits(paid.toString())).toLocaleString(undefined, { maximumFractionDigits: 4 });
   const featured = getAllChallenges().filter((c) => c.status === STATUS.OPEN).slice(0, 3);
   return html`<div class="wrap">
     <section class="hero">
@@ -27,6 +35,13 @@ export function renderHome(ctx) {
       <span>Block <b data-bind="block">—</b></span>
       <span>RPC <b data-bind="latency">—</b></span>
       <span>Chain <b>${QMS_TESTNET.chainId}</b></span>
+    </div>
+    <div class="status-strip activity" aria-label="Activity read from the contract">
+      <span><em>On the contract</em></span>
+      <span>Challenges <b>${has ? onchain.length : "—"}</b></span>
+      <span>Completed <b>${has ? done.length : "—"}</b></span>
+      <span>Paid out <b>${has ? paidTxt + " QMS" : "—"}</b></span>
+      <span>Wallets <b>${has ? wallets.size : "—"}</b></span>
     </div>
 
     <section class="section">

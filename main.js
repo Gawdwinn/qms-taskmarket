@@ -13,6 +13,24 @@ import { renderDashboard } from "./pages-dashboard.js";
 import { renderNetwork } from "./pages-network.js";
 import * as actions from "./actions.js";
 
+/* ───────────── theme (light default, remembered per browser) ───────────── */
+const THEME_KEY = "qmsTaskMarket.theme";
+function applyTheme(t, save) {
+  document.documentElement.dataset.theme = t;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t === "dark" ? "#07060d" : "#f6f4fb");
+  const btn = $("#themeBtn");
+  if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  if (save) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch {}
+applyTheme(savedTheme, false);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest?.("#themeBtn")) return;
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
 const app = $("#app");
 let stopOrb = null;
 let currentRoute = "";
