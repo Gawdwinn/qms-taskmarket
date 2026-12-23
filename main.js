@@ -19,17 +19,33 @@ function applyTheme(t, save) {
   document.documentElement.dataset.theme = t;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", t === "dark" ? "#07060d" : "#f6f4fb");
-  const btn = $("#themeBtn");
-  if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  for (const btn of $$(".js-theme")) btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
   if (save) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
 }
 let savedTheme = "light";
 try { savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch {}
 applyTheme(savedTheme, false);
 document.addEventListener("click", (e) => {
-  if (!e.target.closest?.("#themeBtn")) return;
+  if (!e.target.closest?.(".js-theme")) return;
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
 });
+
+/* ───────────── decorative 3D logo background (layers stacked in depth) ───────────── */
+(function buildLogo3d() {
+  const host = document.getElementById("logo3d");
+  if (!host) return;
+  const NS = "http://www.w3.org/2000/svg", LAYERS = 14;
+  for (let i = 0; i < LAYERS; i++) {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("class", "logo3d-layer");
+    svg.style.setProperty("--i", String(i - (LAYERS - 1) / 2));
+    const use = document.createElementNS(NS, "use");
+    use.setAttribute("href", "#qmsMark");
+    svg.appendChild(use);
+    host.appendChild(svg);
+  }
+})();
 
 const app = $("#app");
 let stopOrb = null;

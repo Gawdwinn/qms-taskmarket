@@ -15,6 +15,10 @@
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="qmsMark" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M12 10H88Q90 10 90 12V88Q90 90 88 90H12Q10 90 10 88V12Q10 10 12 10ZM28 28V72H72V28ZM46 10V16.5H54V10ZM46 83.5V90H54V83.5ZM10 46V54H16.5V46ZM83.5 46V54H90V46Z"/></symbol>
+</defs></svg>
+<div class="logo3d" aria-hidden="true"><div class="logo3d-scene"><div class="logo3d-obj" id="logo3d"></div></div></div>
 
 <header class="nav">
   <div class="wrap">
@@ -37,7 +41,7 @@
       </nav>
       <div class="nav-right">
         <span id="netPill" class="pill hide-sm" role="status"></span>
-        <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <button id="themeBtn" class="theme-btn js-theme" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
         <button id="walletBtn" class="btn btn-primary btn-sm" data-action="connect-wallet">Connect wallet</button>
         <button class="menu-btn" data-action="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
       </div>
@@ -47,6 +51,7 @@
       <a href="#/marketplace" data-route="marketplace">Marketplace</a>
       <a href="#/dashboard" data-route="dashboard">Dashboard</a>
       <a href="#/network" data-route="network">Network</a>
+      <button type="button" class="menu-theme js-theme">Switch light / dark theme</button>
     </div>
   </div>
 </header>
