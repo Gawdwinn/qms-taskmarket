@@ -74,7 +74,7 @@ export function renderHome(ctx) {
     <section class="section">
       <div class="sec-head"><div><div class="kicker">Use cases</div><h2>Problems worth solving.</h2></div><p>From a family food budget to a delivery route. If it has a best answer, it fits.</p></div>
       <div class="cases">
-        <div class="case"><span class="ico">₦</span><h3>Budgets</h3><p>Stretch a weekly food or ad budget as far as it will go.</p></div>
+        <div class="case"><span class="ico">$</span><h3>Budgets</h3><p>Stretch a weekly food or ad budget as far as it will go.</p></div>
         <div class="case"><span class="ico">⇄</span><h3>Routes</h3><p>Plan the shortest way to reach every stop.</p></div>
         <div class="case"><span class="ico">▦</span><h3>Schedules</h3><p>Fit classes, shifts or deliveries into the time you have.</p></div>
         <div class="case"><span class="ico">✦</span><h3>Ideas</h3><p>Get several good options and pick your favourite.</p></div>
