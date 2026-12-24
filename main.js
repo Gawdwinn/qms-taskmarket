@@ -12,6 +12,7 @@ import { renderMarketplace, renderResults, modeBanner } from "./pages-marketplac
 import { renderDashboard } from "./pages-dashboard.js";
 import { renderNetwork } from "./pages-network.js";
 import * as actions from "./actions.js";
+import { renderFooter } from "./components-footer.js";
 
 /* ───────────── theme (light default, remembered per browser) ───────────── */
 const THEME_KEY = "qmsTaskMarket.theme";
@@ -46,6 +47,10 @@ document.addEventListener("click", (e) => {
     host.appendChild(svg);
   }
 })();
+
+renderFooter($("#footer"));
+// cards open on Enter, like a click
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches?.(".task-card")) e.target.click(); });
 
 const app = $("#app");
 let stopOrb = null;

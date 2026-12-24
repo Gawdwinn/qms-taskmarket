@@ -28,10 +28,10 @@ export const canSubmit = (c, wallet) =>
 export function challengeCard(c, wallet) {
   const n = submissionCount(c.key);
   const mine = isMyChallenge(c, wallet);
-  return html`<article class="task-card" data-key="${c.key}">
+  return html`<article class="task-card" data-action="details" data-key="${c.key}" tabindex="0" aria-label="Open details: ${c.title}">
     <div class="task-top">
       <span class="task-category">${c.category}</span>
-      <span style="display:flex;gap:6px;flex-wrap:wrap">${sourceBadge(c)}${statusBadge(c.status)}</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap">${sourceBadge(c)}${c.status === STATUS.OPEN ? "" : statusBadge(c.status)}</span>
     </div>
     <h3>${c.title}</h3>
     <p class="desc">${c.description}</p>
@@ -41,7 +41,6 @@ export function challengeCard(c, wallet) {
       <span><b>${n}</b> ${n === 1 ? "solution" : "solutions"}</span>
     </div>
     <div class="task-actions">
-      <button class="btn btn-sm" data-action="details" data-key="${c.key}">Details</button>
       ${canSubmit(c, wallet) ? html`<button class="btn btn-sm btn-primary" data-action="submit-solution" data-key="${c.key}">Submit solution</button>` : ""}
       <button class="btn btn-sm" data-action="view-solutions" data-key="${c.key}">${mine ? "Review" : "View"} solutions (${n})</button>
     </div>

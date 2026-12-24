@@ -22,11 +22,10 @@ export function renderHome(ctx) {
           <button class="btn btn-primary btn-lg" data-action="publish">Publish a challenge <span class="arrow">↗</span></button>
           <a class="btn btn-lg" href="#/marketplace">Explore marketplace <span class="arrow">→</span></a>
         </div>
-        <p class="hero-note">An independent prototype exploring useful computation applications on QMS.</p>
       </div>
       <figure class="land">
         <canvas id="landscape" role="img" aria-label="Decorative animation: solvers descending a cost landscape"></canvas>
-        <figcaption>Illustration: 14 solvers descending a randomly generated cost landscape. Some get trapped in local minima.</figcaption>
+        <figcaption>Illustration: solvers descending a random cost landscape.</figcaption>
       </figure>
     </section>
 
@@ -70,6 +69,35 @@ export function renderHome(ctx) {
     <section class="section">
       <div class="sec-head"><div><div class="kicker">Open now</div><h2>Latest challenges.</h2></div><a class="btn" href="#/marketplace">View all <span class="arrow">→</span></a></div>
       <div class="grid">${featured.length ? featured.map((c) => challengeCard(c, ctx.wallet)) : html`<div class="empty"><h3>No open challenges yet</h3><p>Be the first to publish one.</p><button class="btn btn-primary" data-action="publish">Publish a challenge</button></div>`}</div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><div class="kicker">Use cases</div><h2>Problems worth solving.</h2></div><p>From a family food budget to a delivery route. If it has a best answer, it fits.</p></div>
+      <div class="cases">
+        <div class="case"><span class="ico">₦</span><h3>Budgets</h3><p>Stretch a weekly food or ad budget as far as it will go.</p></div>
+        <div class="case"><span class="ico">⇄</span><h3>Routes</h3><p>Plan the shortest way to reach every stop.</p></div>
+        <div class="case"><span class="ico">▦</span><h3>Schedules</h3><p>Fit classes, shifts or deliveries into the time you have.</p></div>
+        <div class="case"><span class="ico">✦</span><h3>Ideas</h3><p>Get several good options and pick your favourite.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><div class="kicker">Questions</div><h2>Good to know.</h2></div></div>
+      <div class="faq">
+        <details><summary>Do I need a wallet?</summary><p>Only for on-chain challenges. A Local challenge works without one and stays in your browser.</p></details>
+        <details><summary>What does it cost?</summary><p>Reading is free. Publishing on-chain costs a little test QMS for gas, and escrow rewards are locked in the contract until you accept a solution or cancel.</p></details>
+        <details><summary>Is the money real?</summary><p>No. Everything runs on QMS Testnet, so the tokens have no real value. Use a fresh wallet and never share your recovery phrase.</p></details>
+        <details><summary>Who picks the winner?</summary><p>The client who published the challenge. They shortlist, then accept one solution and the contract pays that solver.</p></details>
+        <details><summary>Is it audited?</summary><p>No. TaskMarket is an independent testnet prototype and has not been audited.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta">
+        <h2>Have a problem to solve?</h2>
+        <p>Publish a challenge in a minute, or pick one and send your solution.</p>
+        <div class="hero-cta"><button class="btn btn-primary btn-lg" data-action="publish">Publish a challenge <span class="arrow">↗</span></button><a class="btn btn-lg" href="#/marketplace">Browse challenges</a></div>
+      </div>
     </section>
   </div>`;
 }
