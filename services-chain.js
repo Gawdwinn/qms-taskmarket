@@ -147,9 +147,28 @@ export function disconnectWallet() {
   notify();
 }
 
+const NOT_AUTHORISED = "Your wallet has not authorised this site yet. Tap Connect wallet again and approve it (in MetaMask: Settings → Connected sites).";
+
+/**
+ * Wallets can forget a site's permission (locked, account switched, browser restarted) while the page
+ * still remembers the account. Re-confirm before every transaction: no popup if already authorised.
+ */
+async function ensureAuthorized() {
+  let accs;
+  try {
+    accs = await active.provider.request({ method: "eth_requestAccounts" });
+  } catch (e) {
+    throw new Error(e?.code === 4001 ? "Connection request was rejected." : e?.code === 4100 ? NOT_AUTHORISED : e?.message || "Could not connect wallet.");
+  }
+  if (!accs?.length) throw new Error(NOT_AUTHORISED);
+  if (accs[0].toLowerCase() !== String(walletState.account).toLowerCase()) { walletState.account = accs[0]; notify(); }
+  return accs[0];
+}
+
 /** Switch the wallet to QMS Testnet, adding it first if the wallet doesn't know it. */
 export async function ensureQmsNetwork() {
   if (!active) throw new Error("Connect a wallet first.");
+  await ensureAuthorized();
   const p = active.provider;
   const current = parseInt(await p.request({ method: "eth_chainId" }), 16);
   if (current === QMS_TESTNET.chainId) {
@@ -161,7 +180,7 @@ export async function ensureQmsNetwork() {
     await p.request({ method: "wallet_switchEthereumChain", params: [{ chainId: QMS_TESTNET.chainIdHex }] });
   } catch (e) {
     const unknown = e?.code === 4902 || e?.code === -32603 || /unrecognized|not added|unknown chain/i.test(e?.message || "");
-    if (!unknown) throw new Error(e?.code === 4001 ? "Network switch was rejected." : e?.message || "Could not switch network.");
+    if (!unknown) throw new Error(e?.code === 4001 ? "Network switch was rejected." : e?.code === 4100 ? NOT_AUTHORISED : e?.message || "Could not switch network.");
     await p.request({
       method: "wallet_addEthereumChain",
       params: [{
@@ -208,7 +227,7 @@ export async function sendTransaction({ to, data, value = 0n }) {
       params: [{ from, to, data, value: hex(value), gas: hex(gas), maxFeePerGas: hex(base * 2n + priority), maxPriorityFeePerGas: hex(priority) }],
     });
   } catch (e) {
-    throw new Error(e?.code === 4001 ? "Transaction was rejected in your wallet." : cleanRevert(e?.message || "Transaction failed."));
+    throw new Error(e?.code === 4001 ? "Transaction was rejected in your wallet." : e?.code === 4100 ? NOT_AUTHORISED : cleanRevert(e?.message || "Transaction failed."));
   }
 }
 
